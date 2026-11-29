@@ -2,25 +2,27 @@
 <!--
   Projet       : Viree
   Fichier      : view_bottom_nav.xml
-  Description  : Barre de navigation du bas : quatre onglets (Rides, Chats, Map, Profile) avec icones Material Symbols.
+  Description  : Barre de navigation flottante en verre : quatre onglets (Rides, Chats, Map, Profile) avec icones seules.
   Responsable(s) :
     - Nom Prénom
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/bottomNav"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="@dimen/nav_height"
+    android:layout_marginLeft="@dimen/nav_margin"
+    android:layout_marginRight="@dimen/nav_margin"
+    android:layout_marginBottom="@dimen/nav_margin"
     android:background="@drawable/bg_bottom_bar"
+    android:gravity="center"
     android:orientation="horizontal"
     android:paddingLeft="8dp"
-    android:paddingTop="6dp"
-    android:paddingRight="8dp"
-    android:paddingBottom="6dp">
+    android:paddingRight="8dp">
 
     <LinearLayout
         android:id="@+id/navRides"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:clickable="true"
         android:contentDescription="@string/nav_rides"
@@ -30,10 +32,10 @@
 
         <ImageView
             android:id="@+id/navRidesIcon"
-            android:layout_width="48dp"
-            android:layout_height="30dp"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
             android:importantForAccessibility="no"
-            android:padding="4dp"
+            android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_rc_speed" />
 
@@ -42,13 +44,14 @@
             style="@style/Text.Caption12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/nav_rides" />
+            android:text="@string/nav_rides"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/navChats"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:clickable="true"
         android:contentDescription="@string/nav_chats"
@@ -58,10 +61,10 @@
 
         <ImageView
             android:id="@+id/navChatsIcon"
-            android:layout_width="48dp"
-            android:layout_height="30dp"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
             android:importantForAccessibility="no"
-            android:padding="4dp"
+            android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_rc_chat" />
 
@@ -70,13 +73,14 @@
             style="@style/Text.Caption12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/nav_chats" />
+            android:text="@string/nav_chats"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/navMap"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:clickable="true"
         android:contentDescription="@string/nav_map"
@@ -86,10 +90,10 @@
 
         <ImageView
             android:id="@+id/navMapIcon"
-            android:layout_width="48dp"
-            android:layout_height="30dp"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
             android:importantForAccessibility="no"
-            android:padding="4dp"
+            android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_rc_map" />
 
@@ -98,13 +102,14 @@
             style="@style/Text.Caption12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/nav_map" />
+            android:text="@string/nav_map"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/navProfile"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:clickable="true"
         android:contentDescription="@string/nav_profile"
@@ -114,10 +119,10 @@
 
         <ImageView
             android:id="@+id/navProfileIcon"
-            android:layout_width="48dp"
-            android:layout_height="30dp"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
             android:importantForAccessibility="no"
-            android:padding="4dp"
+            android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_rc_person" />
 
@@ -126,6 +131,7 @@
             style="@style/Text.Caption12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/nav_profile" />
+            android:text="@string/nav_profile"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

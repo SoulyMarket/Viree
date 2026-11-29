@@ -115,8 +115,28 @@
         <item name="android:gravity">center</item>
     </style>
 
-    <!-- Titre de la Toolbar : meme style que les titres d'ecran -->
-    <style name="ToolbarTitle" parent="Text.Title26" />
+    <!-- Grand titre editorial (ecrans a onglets) : Arial-like regulier, serre -->
+    <style name="Text.Display34" parent="Text.Body">
+        <item name="android:fontFamily">@font/arimo_regular</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
+    <!-- Petite etiquette en capitales roses, espacee (BMW) -->
+    <style name="Text.Eyebrow" parent="Text.Body">
+        <item name="android:fontFamily">@font/arimo_bold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <!-- Titre de la Toolbar : leger et net, moins grand que le titre editorial -->
+    <style name="ToolbarTitle" parent="Text.Body">
+        <item name="android:fontFamily">@font/arimo_regular</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
 
     <!-- ===== Boutons ===== -->
     <style name="Widget.RC.Button.Primary" parent="Widget.AppCompat.Button">

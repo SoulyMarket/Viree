@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -107,7 +108,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         final int baseT = root.getPaddingTop();
         final int baseR = root.getPaddingRight();
         final int baseB = root.getPaddingBottom();
-        final int navBaseB = bottomNav != null ? bottomNav.getPaddingBottom() : 0;
+        final int navMargin = getResources().getDimensionPixelSize(R.dimen.nav_margin);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
@@ -115,8 +116,12 @@ public abstract class BaseActivity extends AppCompatActivity {
             int bottom = bottomNav != null ? (keyboard ? ime.bottom : 0) : Math.max(bars.bottom, ime.bottom);
             v.setPadding(baseL + bars.left, baseT + bars.top, baseR + bars.right, baseB + bottom);
             if (bottomNav != null) {
-                bottomNav.setPadding(bottomNav.getPaddingLeft(), bottomNav.getPaddingTop(),
-                        bottomNav.getPaddingRight(), navBaseB + (keyboard ? 0 : bars.bottom));
+                // Barre flottante : la hauteur de la barre systeme devient une marge sous la pilule, et la pilule
+                // disparait quand le clavier est ouvert pour laisser toute la place au champ de saisie.
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bottomNav.getLayoutParams();
+                lp.bottomMargin = navMargin + bars.bottom;
+                bottomNav.setLayoutParams(lp);
+                bottomNav.setVisibility(keyboard ? View.GONE : View.VISIBLE);
             }
             return insets;
         });
