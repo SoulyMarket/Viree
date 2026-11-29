@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : strings.xml
   Description  : Tous les textes de l'application, en français, centralisés ici (une section par écran).
   Responsable(s) :
     - Nom Prénom
 -->
 <resources>
-    <string name="app_name" translatable="false">RideCrew</string>
+    <string name="app_name" translatable="false">Viree</string>
     <string name="brand_caption" translatable="false">RIDECREW</string>
 
     <!-- Noms d'icones Material Symbols (ligatures) -->
@@ -61,7 +61,7 @@
     <!-- Connexion et inscription -->
     <string name="auth_title_login">Bon retour</string>
     <string name="auth_title_signup">Créer un compte</string>
-    <string name="auth_logo_description">Logo RideCrew</string>
+    <string name="auth_logo_description">Logo Viree</string>
     <string name="auth_subtitle_login">Connectez-vous pour retrouver vos sorties, vos discussions et votre groupe.</string>
     <string name="auth_subtitle_signup">Créez votre compte de motard en une minute.</string>
     <string name="auth_name">Nom complet</string>
@@ -118,7 +118,7 @@
     <string name="contacts_info_primary">Contact principal : prévenu en premier.</string>
     <string name="contacts_info_secondary">Contact secondaire.</string>
     <string name="contacts_test_title">Alerte test</string>
-    <string name="contacts_test_message">Test RideCrew : %1$s vous a ajouté comme contact d’urgence.</string>
+    <string name="contacts_test_message">Test Viree : %1$s vous a ajouté comme contact d’urgence.</string>
     <string name="contacts_test_body">Ce SMS serait envoyé à %1$d contact(s) :\n\n%2$s\n\n(L’envoi réel de SMS sera ajouté à une étape ultérieure du projet.)</string>
     <string name="error_contact_name">Saisissez le nom du contact.</string>
 
@@ -447,7 +447,7 @@
 
     <!-- Permissions -->
     <string name="permissions_title">Permissions</string>
-    <string name="permissions_intro">RideCrew en a besoin pour assurer votre sécurité sur la route. Ce que vous ignorez apparaît comme désactivé, et vous pourrez le corriger ici plus tard.</string>
+    <string name="permissions_intro">Viree en a besoin pour assurer votre sécurité sur la route. Ce que vous ignorez apparaît comme désactivé, et vous pourrez le corriger ici plus tard.</string>
     <string name="permissions_allowed">Autorisée</string>
     <string name="permissions_off">Désactivée</string>
     <string name="permissions_fix">Corriger</string>

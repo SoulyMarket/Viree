@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Prefs.java
  * Description  : Reglages locaux (SharedPreferences) : confidentialite, securite, duree du compte a rebours.
  * Responsable(s) :

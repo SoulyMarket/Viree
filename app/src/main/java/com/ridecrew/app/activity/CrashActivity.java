@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : CrashActivity.java
  * Description  : Alerte de crash plein ecran : compte a rebours, alarme au volume maximum, glisser "I'm okay", envoi de l'alerte et "I'm safe".
  * Responsable(s) :

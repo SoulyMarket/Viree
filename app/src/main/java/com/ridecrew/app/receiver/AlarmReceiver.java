@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : AlarmReceiver.java
  * Description  : Recepteur de l'alarme de depart : publie une notification prioritaire avec intention plein ecran vers AlarmActivity.
  * Responsable(s) :

@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : ChatsActivity.java
  * Description  : Ecran de l'onglet Chats : liste des conversations (ListView + ArrayAdapter) et ouverture d'un chat par Intent.
  * Responsable(s) :

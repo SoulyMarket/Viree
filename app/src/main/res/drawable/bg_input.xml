@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : bg_input.xml
   Description  : Forme des champs de saisie : rayon 12dp, bordure #40272E, plus claire quand le champ a le focus.
   Responsable(s) :

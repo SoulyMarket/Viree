@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Motion.java
  * Description  : Animations de l'application (inspirees de Framer Motion) : ressorts, entree en cascade, appui, rebond, pulsation.
  * Responsable(s) :

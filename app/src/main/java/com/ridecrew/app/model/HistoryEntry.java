@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : HistoryEntry.java
  * Description  : Modele : une sortie terminee de l'historique (distance, duree, vitesse max, trace, note).
  * Responsable(s) :

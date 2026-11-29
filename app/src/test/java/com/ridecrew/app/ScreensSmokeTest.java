@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : ScreensSmokeTest.java
  * Description  : Tests de fumee Robolectric : chaque ecran doit s'ouvrir sans exception, y compris le parcours d'inscription.
  * Responsable(s) :

@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : ChatMessage.java
  * Description  : Modele : un message du chat de groupe (texte, signal rapide ou message systeme).
  * Responsable(s) :

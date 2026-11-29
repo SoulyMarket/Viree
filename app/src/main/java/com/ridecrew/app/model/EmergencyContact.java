@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : EmergencyContact.java
  * Description  : Modele : un contact d'urgence (nom, telephone, contact principal).
  * Responsable(s) :

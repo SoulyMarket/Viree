@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Friend.java
  * Description  : Modele : un ami (nom, nom d'utilisateur, ville) avec son etat de relation.
  * Responsable(s) :

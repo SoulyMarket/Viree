@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : list_item_enter.xml
   Description  : Entree d'une ligne de liste : monte de 18% de sa hauteur en s'affichant, avec un petit rebond.
   Responsable(s) :

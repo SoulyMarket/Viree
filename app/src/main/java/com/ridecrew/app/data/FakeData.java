@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : FakeData.java
  * Description  : Donnees fictives en memoire (amis, contacts, sorties, messages, historique, routes) pour la partie interfaces.
  * Responsable(s) :

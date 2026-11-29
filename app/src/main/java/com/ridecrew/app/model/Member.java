@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Member.java
  * Description  : Modele : un membre d'une sortie avec son role (leader, serre-file, membre) et son statut.
  * Responsable(s) :

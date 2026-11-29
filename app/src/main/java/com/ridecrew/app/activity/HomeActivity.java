@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : HomeActivity.java
  * Description  : Ecran d'accueil (onglet Rides) : prochaine sortie, invitations (Accept/Decline) et sorties a venir.
  * Responsable(s) :

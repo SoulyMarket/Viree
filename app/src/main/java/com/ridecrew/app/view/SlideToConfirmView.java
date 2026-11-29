@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : SlideToConfirmView.java
  * Description  : Composant reutilisable "glisser pour confirmer" : piste bordeaux, pouce blanc de 56dp avec anneau de 6dp.
  * Responsable(s) :

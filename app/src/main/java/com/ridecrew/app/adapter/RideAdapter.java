@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RideAdapter.java
  * Description  : Adaptateur (ArrayAdapter) des sorties, en trois variantes : invitation, sortie a venir, conversation.
  * Responsable(s) :

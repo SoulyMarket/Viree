@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : NonScrollListView.java
  * Description  : ListView qui prend toute sa hauteur, pour l'utiliser dans un ScrollView sans defilement imbrique.
  * Responsable(s) :

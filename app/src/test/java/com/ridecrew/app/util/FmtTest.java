@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : FmtTest.java
  * Description  : Tests unitaires du formatage : distances, durees et chronometres.
  * Responsable(s) :

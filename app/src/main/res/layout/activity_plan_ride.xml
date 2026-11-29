@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_plan_ride.xml
   Description  : Interface de planification d'une sortie : titre, destination, depart, rendez-vous, etapes, date, heure, mode, amis.
   Responsable(s) :

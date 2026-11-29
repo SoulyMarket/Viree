@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : EmergencyContactsActivity.java
  * Description  : Ecran des contacts d'urgence : ListView + ArrayAdapter, PopupMenu, AlertDialog et selecteur de contacts du telephone.
  * Responsable(s) :

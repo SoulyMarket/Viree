@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : PreRideCheckActivity.java
  * Description  : Verification avant depart : meteo fictive, niveau de batterie reel, autonomie, equipement coche et statut du detecteur de crash.
  * Responsable(s) :

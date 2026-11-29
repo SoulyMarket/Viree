@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : CenterImageSpan.java
  * Description  : Image placee dans un texte et centree verticalement sur la ligne (icone devant le libelle d'un bouton).
  * Responsable(s) :

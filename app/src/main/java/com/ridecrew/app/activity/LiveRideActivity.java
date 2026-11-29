@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : LiveRideActivity.java
  * Description  : Sortie en cours : carte avec membres, stats, alertes de groupe, signaux rapides, fin de sortie et bouton SOS (maintien 3 s).
  * Responsable(s) :

@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RideCrew"
+rootProject.name = "Viree"
 include(":app")

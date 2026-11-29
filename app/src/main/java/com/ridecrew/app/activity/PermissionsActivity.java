@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : PermissionsActivity.java
  * Description  : Ecran des permissions : explique et demande chacune (localisation, notifications, SMS, alarmes exactes, plein ecran, batterie).
  * Responsable(s) :

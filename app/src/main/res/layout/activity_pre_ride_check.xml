@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_pre_ride_check.xml
   Description  : Interface de verification avant depart : meteo (TableLayout), batterie, carburant, equipement (CheckBox), detection de crash.
   Responsable(s) :

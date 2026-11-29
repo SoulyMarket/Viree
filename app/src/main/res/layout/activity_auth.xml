@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_auth.xml
   Description  : Interface de connexion et d'inscription (nom, pseudo, telephone +212, email, mot de passe, note de confidentialite).
   Responsable(s) :

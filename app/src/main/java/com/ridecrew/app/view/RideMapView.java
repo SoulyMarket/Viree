@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RideMapView.java
  * Description  : Vue personnalisee de carte : routes qui se tracent, motards qui glissent, point de l'utilisateur pulsant, epingle.
  * Responsable(s) :

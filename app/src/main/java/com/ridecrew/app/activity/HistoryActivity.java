@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : HistoryActivity.java
  * Description  : Historique des sorties : totaux, liste, trace sur la carte de la sortie choisie, et notation de la derniere route.
  * Responsable(s) :

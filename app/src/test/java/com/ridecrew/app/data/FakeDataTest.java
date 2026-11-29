@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : FakeDataTest.java
  * Description  : Tests unitaires des donnees fictives et du modele : sorties, membres, invitations, routes candidates.
  * Responsable(s) :

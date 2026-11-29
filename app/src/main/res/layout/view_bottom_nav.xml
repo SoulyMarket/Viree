@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : view_bottom_nav.xml
   Description  : Barre de navigation du bas : quatre onglets (Rides, Chats, Map, Profile) avec icones Material Symbols.
   Responsable(s) :

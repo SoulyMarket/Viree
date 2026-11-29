@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : item_permission.xml
   Description  : Ligne de permission : icone, explication, statut (autorise ou non) et bouton "Fix" quand elle est refusee.
   Responsable(s) :

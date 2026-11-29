@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Ui.java
  * Description  : Petits utilitaires d'interface : Toast, conversion dp -> pixels, texte de statut des membres.
  * Responsable(s) :

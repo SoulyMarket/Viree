@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Ride.java
  * Description  : Modele : une sortie moto (titre, horaire, mode de route, depart, destination, etapes, membres).
  * Responsable(s) :

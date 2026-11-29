@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RideCrewApp.java
  * Description  : Classe Application : cree le canal de notification « Alarmes » au demarrage et initialise les donnees fictives.
  * Responsable(s) :

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_crash.xml
   Description  : Interface d'alerte de crash : titre, cause, compte a rebours 88sp, glisser "I'm okay", bouton "Send help now".
   Responsable(s) :

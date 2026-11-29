@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : FriendsActivity.java
  * Description  : Ecran Amis : recherche exacte, demandes, liste d'amis, Block / Report par PopupMenu et AlertDialog.
  * Responsable(s) :

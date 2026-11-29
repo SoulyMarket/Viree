@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : BaseActivity.java
  * Description  : Activite de base : barres systeme transparentes (edge to edge), degrade de fond, Toolbar, marges et barre du bas.
  * Responsable(s) :

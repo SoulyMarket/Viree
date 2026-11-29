@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : AlertSound.java
  * Description  : Sonnerie et vibration d'alerte sur le flux alarme (ecran d'alarme et ecran de crash), avec arret propre.
  * Responsable(s) :

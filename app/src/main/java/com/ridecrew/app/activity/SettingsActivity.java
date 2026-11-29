@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : SettingsActivity.java
  * Description  : Reglages « Confidentialité et cartes » : interrupteurs, Spinner du compte a rebours, cache cartes, signalement et outils de debug.
  * Responsable(s) :

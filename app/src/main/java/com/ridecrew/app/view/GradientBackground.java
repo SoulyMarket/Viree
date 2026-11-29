@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : GradientBackground.java
  * Description  : Fabrique de degrades plein ecran : 160 degres (par defaut), vertical alarme et vertical crash.
  * Responsable(s) :

@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : HistoryAdapter.java
  * Description  : Adaptateur de l'historique : titre, mode, distance, duree et vitesse maximale, avec la ligne choisie mise en evidence.
  * Responsable(s) :

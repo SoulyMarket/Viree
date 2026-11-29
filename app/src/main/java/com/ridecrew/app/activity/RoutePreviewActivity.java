@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RoutePreviewActivity.java
  * Description  : Apercu des routes candidates : carte, cartes explicatives, alerte carburant et renvoi du choix par setResult().
  * Responsable(s) :

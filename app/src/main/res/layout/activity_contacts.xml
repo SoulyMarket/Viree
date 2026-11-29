@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_contacts.xml
   Description  : Interface des contacts d'urgence : liste (1 a 5), ajout manuel ou depuis le telephone, SMS de secours, infos medicales.
   Responsable(s) :

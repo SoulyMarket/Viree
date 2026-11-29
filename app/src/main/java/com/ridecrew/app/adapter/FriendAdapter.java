@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : FriendAdapter.java
  * Description  : Adaptateur de la liste d'amis : avatar, infos, bouton d'action selon la relation et menu contextuel.
  * Responsable(s) :

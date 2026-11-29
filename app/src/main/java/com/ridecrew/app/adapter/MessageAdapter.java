@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : MessageAdapter.java
  * Description  : Adaptateur du chat : quatre types de lignes (message envoye, recu, signal rapide, message systeme).
  * Responsable(s) :

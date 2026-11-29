@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : AuthActivity.java
  * Description  : Ecran de connexion et d'inscription : validation des champs puis navigation par Intent.
  * Responsable(s) :

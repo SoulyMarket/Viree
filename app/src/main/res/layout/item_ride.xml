@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : item_ride.xml
   Description  : Ligne de ride (invitation, sortie a venir ou conversation) : titre, details et boutons Accept/Decline optionnels.
   Responsable(s) :

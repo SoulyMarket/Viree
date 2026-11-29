@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : activity_alarm.xml
   Description  : Interface de l'alarme de depart (ConstraintLayout) : TIME TO RIDE, heure 84sp, statuts des membres, glisser pour confirmer.
   Responsable(s) :

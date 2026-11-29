@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Fmt.java
  * Description  : Formatage commun : heures, dates, distances, durees et libelles des modes de route.
  * Responsable(s) :

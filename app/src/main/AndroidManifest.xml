@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : AndroidManifest.xml
   Description  : Manifeste Android : permissions, application RideCrew et declaration des 18 activites et du recepteur d'alarme.
   Responsable(s) :

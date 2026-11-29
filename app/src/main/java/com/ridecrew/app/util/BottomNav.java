@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : BottomNav.java
  * Description  : Barre de navigation du bas (Rides, Chats, Map, Profile) : onglet actif en pastille, rebond et navigation par Intent.
  * Responsable(s) :

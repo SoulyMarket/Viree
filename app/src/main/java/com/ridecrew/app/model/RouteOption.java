@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RouteOption.java
  * Description  : Modele : une route candidate (distance, duree, explication du choix, trace normalisee).
  * Responsable(s) :

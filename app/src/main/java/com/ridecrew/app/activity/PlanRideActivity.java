@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : PlanRideActivity.java
  * Description  : Ecran de planification d'une sortie : DatePickerDialog, TimePickerDialog, Spinner, autocompletion, mode de route, invitations.
  * Responsable(s) :

@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : AlarmActivity.java
  * Description  : Alarme "TIME TO RIDE" plein ecran sur l'ecran verrouille : sonnerie, statuts des membres, glisser pour confirmer.
  * Responsable(s) :

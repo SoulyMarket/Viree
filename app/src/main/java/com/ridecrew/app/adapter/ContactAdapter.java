@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : ContactAdapter.java
  * Description  : Adaptateur (ArrayAdapter) de la liste des contacts d'urgence, avec menu contextuel par ligne.
  * Responsable(s) :

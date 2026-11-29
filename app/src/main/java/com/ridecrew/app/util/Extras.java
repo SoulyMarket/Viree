@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : Extras.java
  * Description  : Constantes des cles utilisees avec putExtra() / getStringExtra() entre les activites.
  * Responsable(s) :

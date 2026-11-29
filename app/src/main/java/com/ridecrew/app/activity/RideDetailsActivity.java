@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RideDetailsActivity.java
  * Description  : Detail d'une sortie : rendez-vous, route, membres et roles, serre-file, reprogrammation, depart et sortie du groupe.
  * Responsable(s) :

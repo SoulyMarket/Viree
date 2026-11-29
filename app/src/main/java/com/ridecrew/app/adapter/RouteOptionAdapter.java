@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : RouteOptionAdapter.java
  * Description  : Adaptateur des routes candidates : distance, duree, raison du choix et mise en evidence de la route selectionnee.
  * Responsable(s) :

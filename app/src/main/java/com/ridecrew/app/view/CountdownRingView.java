@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : CountdownRingView.java
  * Description  : Anneau de compte a rebours : un arc blanc de 10dp qui se vide en continu pendant la duree choisie.
  * Responsable(s) :

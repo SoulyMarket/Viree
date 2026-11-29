@@ -1,5 +1,5 @@
 /*
- * Projet       : RideCrew
+ * Projet       : Viree
  * Fichier      : MapActivity.java
  * Description  : Ecran de l'onglet Map : carte stylisee avec la route et les membres de la prochaine sortie.
  * Responsable(s) :

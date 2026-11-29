@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Projet       : RideCrew
+  Projet       : Viree
   Fichier      : item_route_option.xml
   Description  : Carte d'une route candidate : nom, distance, duree et explication du choix en langage simple.
   Responsable(s) :
