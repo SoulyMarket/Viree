@@ -136,7 +136,7 @@ public class RideMapView extends View {
         pinPaint.setColor(ContextCompat.getColor(context, R.color.accent));
         textPaint.setColor(ContextCompat.getColor(context, R.color.text_primary));
         textPaint.setTextSize(13f * getResources().getDisplayMetrics().scaledDensity);
-        Typeface inter = ResourcesCompat.getFont(context, R.font.inter_semibold);
+        Typeface inter = ResourcesCompat.getFont(context, R.font.arimo_bold);
         if (inter != null) textPaint.setTypeface(inter);
         setContentDescription(context.getString(R.string.map_description));
     }

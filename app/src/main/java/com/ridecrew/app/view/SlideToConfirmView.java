@@ -84,7 +84,7 @@ public class SlideToConfirmView extends View {
         textPaint.setColor(ContextCompat.getColor(context, R.color.on_primary));
         textPaint.setTextSize(15f * getResources().getDisplayMetrics().scaledDensity);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        Typeface inter = ResourcesCompat.getFont(context, R.font.inter_semibold);
+        Typeface inter = ResourcesCompat.getFont(context, R.font.arimo_bold);
         if (inter != null) textPaint.setTypeface(inter);
         chevronPaint.setColor(ContextCompat.getColor(context, R.color.primary_pressed));
         chevronPaint.setStyle(Paint.Style.STROKE);

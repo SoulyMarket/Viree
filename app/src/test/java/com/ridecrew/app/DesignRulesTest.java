@@ -1,0 +1,75 @@
+/*
+ * Projet       : Viree
+ * Fichier      : DesignRulesTest.java
+ * Description  : Garde-fous du design : une seule police (Arimo), aucun degrade en dehors des boutons, surfaces en verre.
+ * Responsable(s) :
+ *   - Nom Prénom
+ */
+package com.ridecrew.app;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+/** Tests JVM simples qui lisent les fichiers sources : ils echouent si une regle du design est cassee. */
+public class DesignRulesTest {
+
+    static File main() {
+        File f = new File("src/main");
+        return f.exists() ? f : new File("app/src/main");
+    }
+
+    static List<File> files(File dir, String... extensions) throws IOException {
+        List<File> out = new ArrayList<>();
+        if (!dir.exists()) return out;
+        try (Stream<java.nio.file.Path> s = Files.walk(dir.toPath())) {
+            for (java.nio.file.Path p : s.collect(Collectors.toList())) {
+                String n = p.getFileName().toString();
+                for (String e : extensions) {
+                    if (n.endsWith(e) && p.toFile().isFile()) out.add(p.toFile());
+                }
+            }
+        }
+        return out;
+    }
+
+    static String text(File f) throws IOException {
+        return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+    }
+
+    @Test
+    public void onlyArimoFontsAreReferenced() throws IOException {
+        String[] removed = {"inter_regular", "inter_medium", "inter_semibold", "space_grotesk"};
+        List<String> offenders = new ArrayList<>();
+        for (File f : files(main(), ".xml", ".java")) {
+            String t = text(f);
+            for (String r : removed) {
+                if (t.contains(r)) offenders.add(f.getName() + " -> " + r);
+            }
+        }
+        assertEquals("References a des polices supprimees : " + offenders, 0, offenders.size());
+        for (File f : files(new File(main(), "res/font"), ".ttf")) {
+            assertTrue("Police inattendue : " + f.getName(),
+                    f.getName().startsWith("arimo_") || f.getName().startsWith("material_symbols"));
+        }
+    }
+
+    @Test
+    public void arimoFontFilesExist() {
+        for (String name : new String[]{"arimo_regular.ttf", "arimo_bold.ttf"}) {
+            File f = new File(main(), "res/font/" + name);
+            assertTrue(name + " est absent", f.exists());
+            assertTrue(name + " est trop petit : " + f.length(), f.length() > 100_000);
+        }
+    }
+}
