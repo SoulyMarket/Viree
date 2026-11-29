@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : Viree
+  Fichier      : bg_route_line.xml
+  Description  : Decor discret : un trait de route et un point, derriere l'accueil et la connexion (aucun degrade).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="620dp"
+    android:viewportWidth="300"
+    android:viewportHeight="620">
+    <path
+        android:pathData="M-10,560 C70,480 110,540 160,440 S240,330 320,280"
+        android:strokeColor="#7A1A2B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-10,300 C70,340 120,260 190,290 S270,400 320,370"
+        android:strokeColor="#2B1D22"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#D4939E"
+        android:pathData="M160,434 a6,6 0 1,0 0.01,0 z" />
+</vector>

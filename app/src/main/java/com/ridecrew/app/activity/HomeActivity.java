@@ -62,6 +62,8 @@ public class HomeActivity extends BaseActivity {
     protected void onReady(@Nullable Bundle savedInstanceState) {
         FakeData.init();
         setTitle(R.string.home_title);
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);   // le grand titre est dans la page
+        ((TextView) findViewById(R.id.homeGreeting)).setText(R.string.home_greeting);
 
         invitationAdapter = new RideAdapter(this, invitations, RideAdapter.INVITATION, this::answerInvitation);
         upcomingAdapter = new RideAdapter(this, upcoming, RideAdapter.UPCOMING, null);
@@ -96,6 +98,15 @@ public class HomeActivity extends BaseActivity {
         }
         invitationAdapter.notifyDataSetChanged();
         upcomingAdapter.notifyDataSetChanged();
+
+        TextView subtitle = findViewById(R.id.homeSubtitle);
+        if (next == null) {
+            subtitle.setText(R.string.home_subtitle_none);
+        } else {
+            long days = (next.startMillis - System.currentTimeMillis()) / (24L * 3600_000L);
+            subtitle.setText(days <= 0 ? getString(R.string.home_subtitle_today)
+                    : getResources().getQuantityString(R.plurals.home_subtitle_days, (int) days, (int) days));
+        }
 
         View card = findViewById(R.id.nextCard);
         if (next == null) {

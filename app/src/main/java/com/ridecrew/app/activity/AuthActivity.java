@@ -103,9 +103,7 @@ public class AuthActivity extends BaseActivity {
         subtitle.setText(signupMode ? R.string.auth_subtitle_signup : R.string.auth_subtitle_login);
         submit.setText(signupMode ? R.string.auth_continue : R.string.auth_login);
         switchMode.setText(signupMode ? R.string.auth_switch_to_login : R.string.auth_switch_to_signup);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(signupMode ? R.string.auth_title_signup : R.string.auth_title_login);
-        }
+        ((TextView) findViewById(R.id.authTitle)).setText(signupMode ? R.string.auth_title_signup : R.string.auth_title_login);
     }
 
     private void submit() {

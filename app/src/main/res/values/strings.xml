@@ -144,6 +144,13 @@
 
     <!-- Accueil -->
     <string name="home_title">Vos sorties</string>
+    <string name="home_greeting">Bonjour.</string>
+    <string name="home_subtitle_today">Votre prochaine sortie est aujourd’hui.</string>
+    <string name="home_subtitle_none">Aucune sortie prévue pour le moment.</string>
+    <plurals name="home_subtitle_days">
+        <item quantity="one">Votre prochaine sortie démarre dans %1$d jour.</item>
+        <item quantity="other">Votre prochaine sortie démarre dans %1$d jours.</item>
+    </plurals>
     <string name="home_next_label">PROCHAINE SORTIE · %1$s</string>
     <string name="home_next_meta">%1$s · départ de %2$s</string>
     <string name="home_members_all_in">%1$d participants</string>
