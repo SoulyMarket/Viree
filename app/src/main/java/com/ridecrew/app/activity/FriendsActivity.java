@@ -89,11 +89,11 @@ public class FriendsActivity extends BaseActivity {
         // Selection d'un ami : ses informations dans un AlertDialog.
         friendsList.setOnItemClickListener((p, v, position, id) -> {
             Friend f = friends.get(position);
-            new AlertDialog.Builder(this)
+            Ui.show(new AlertDialog.Builder(this)
                     .setTitle(f.name)
                     .setMessage(getString(R.string.friends_info, f.username, f.city))
                     .setPositiveButton(R.string.action_ok, null)
-                    .show();
+                    );
         });
 
         inputSearch = findViewById(R.id.inputSearch);
@@ -190,7 +190,7 @@ public class FriendsActivity extends BaseActivity {
     }
 
     private void confirmBlock(final Friend friend) {
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.friends_block_title, friend.name))
                 .setMessage(R.string.friends_block_message)
                 .setPositiveButton(R.string.friends_block, (d, w) -> {
@@ -199,7 +199,7 @@ public class FriendsActivity extends BaseActivity {
                     refresh();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     private void showReport(final Friend friend) {
@@ -211,7 +211,7 @@ public class FriendsActivity extends BaseActivity {
         android.widget.FrameLayout box = new android.widget.FrameLayout(this);
         box.setPadding(pad, Ui.dp(this, 8), pad, 0);
         box.addView(reason);
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.friends_report_title, friend.name))
                 .setView(box)
                 .setPositiveButton(R.string.friends_report_send, (d, w) -> {
@@ -222,7 +222,7 @@ public class FriendsActivity extends BaseActivity {
                     }
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     @Override

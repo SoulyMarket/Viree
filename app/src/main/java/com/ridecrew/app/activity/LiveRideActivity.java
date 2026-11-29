@@ -247,12 +247,12 @@ public class LiveRideActivity extends BaseActivity {
 
     private void confirmEnd() {
         final boolean leader = ride.iAmLeader();
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(leader ? R.string.live_end_title : R.string.live_leave_title)
                 .setMessage(leader ? R.string.live_end_message : R.string.live_leave_message)
                 .setPositiveButton(leader ? R.string.live_end : R.string.live_leave, (d, w) -> finishRide())
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     private void finishRide() {

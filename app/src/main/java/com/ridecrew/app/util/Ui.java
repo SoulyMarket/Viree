@@ -68,6 +68,29 @@ public final class Ui {
         tv.setCompoundDrawablePadding(dp(c, 10));
     }
 
+    /**
+     * Floute ce qui est derriere une boite de dialogue (Android 12 et plus, si le systeme autorise le flou entre fenetres).
+     * Sur les versions plus anciennes, ou si le flou est coupe (economie d'energie), le fond de verre du dialogue suffit.
+     */
+    public static void applyWindowBlur(android.app.Dialog dialog) {
+        if (android.os.Build.VERSION.SDK_INT < 31 || dialog == null || dialog.getWindow() == null) return;
+        android.view.Window window = dialog.getWindow();
+        android.view.WindowManager wm = (android.view.WindowManager) dialog.getContext().getSystemService(Context.WINDOW_SERVICE);
+        if (wm == null || !wm.isCrossWindowBlurEnabled()) return;
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+        android.view.WindowManager.LayoutParams lp = window.getAttributes();
+        lp.setBlurBehindRadius(24);
+        window.setAttributes(lp);
+        window.setBackgroundBlurRadius(40);
+    }
+
+    /** Affiche un dialogue et lui applique le flou d'arriere-plan quand il est disponible. */
+    public static androidx.appcompat.app.AlertDialog show(androidx.appcompat.app.AlertDialog.Builder builder) {
+        androidx.appcompat.app.AlertDialog dialog = builder.show();
+        applyWindowBlur(dialog);
+        return dialog;
+    }
+
     public static int dp(Context c, float dp) {
         return Math.round(dp * c.getResources().getDisplayMetrics().density);
     }

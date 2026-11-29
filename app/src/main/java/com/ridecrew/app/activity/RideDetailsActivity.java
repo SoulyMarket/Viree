@@ -71,11 +71,11 @@ public class RideDetailsActivity extends BaseActivity {
         members.setAdapter(adapter);
         members.setOnItemClickListener((p, v, position, id) -> {
             Member m = ride.members.get(position);
-            new AlertDialog.Builder(this)
+            Ui.show(new AlertDialog.Builder(this)
                     .setTitle(m.me ? getString(R.string.chat_you) : m.name)
                     .setMessage(getString(R.string.details_member_info, Ui.roleLabel(this, m.role), Ui.statusLabel(this, m.status)))
                     .setPositiveButton(R.string.action_ok, null)
-                    .show();
+                    );
         });
 
         ToggleButton late = findViewById(R.id.toggleLate);
@@ -188,7 +188,7 @@ public class RideDetailsActivity extends BaseActivity {
     }
 
     private void confirmLeave() {
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(leader ? R.string.details_cancel_title : R.string.details_leave_title)
                 .setMessage(leader ? R.string.details_cancel_message : R.string.details_leave_message)
                 .setPositiveButton(leader ? R.string.details_cancel_ride : R.string.details_leave, (d, w) -> {
@@ -197,7 +197,7 @@ public class RideDetailsActivity extends BaseActivity {
                     finish();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     @Override

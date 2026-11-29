@@ -24,6 +24,7 @@ import com.ridecrew.app.R;
 import com.ridecrew.app.data.FakeData;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
@@ -87,12 +88,12 @@ public class PreRideCheckActivity extends BaseActivity {
                 go();
             } else {
                 // AlertDialog de confirmation si l'equipement n'est pas entierement verifie.
-                new AlertDialog.Builder(this)
+                Ui.show(new AlertDialog.Builder(this)
                         .setTitle(R.string.pre_unchecked_title)
                         .setMessage(R.string.pre_unchecked_message)
                         .setPositiveButton(R.string.pre_go_anyway, (d, w) -> go())
                         .setNegativeButton(R.string.pre_go_back, null)
-                        .show();
+                        );
             }
         });
     }

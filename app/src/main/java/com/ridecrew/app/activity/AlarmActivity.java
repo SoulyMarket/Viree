@@ -80,7 +80,7 @@ public class AlarmActivity extends BaseActivity {
 
         SlideToConfirmView slide = findViewById(R.id.slideConfirm);
         slide.setOnConfirmedListener(this::confirm);
-        findViewById(R.id.btnCantMakeIt).setOnClickListener(v -> new AlertDialog.Builder(this)
+        findViewById(R.id.btnCantMakeIt).setOnClickListener(v -> Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.alarm_cant_title)
                 .setMessage(R.string.alarm_cant_message)
                 .setPositiveButton(R.string.alarm_cant, (d, w) -> {
@@ -92,7 +92,7 @@ public class AlarmActivity extends BaseActivity {
                     finish();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show());
+                ));
 
         Motion.pulse(findViewById(R.id.alarmClock), 1.02f, 1400);
         sound = new AlertSound(this);

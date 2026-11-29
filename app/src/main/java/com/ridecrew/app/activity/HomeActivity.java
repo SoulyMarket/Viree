@@ -130,7 +130,7 @@ public class HomeActivity extends BaseActivity {
             Ui.toast(this, getString(R.string.home_accepted, ride.title));
             refresh();
         } else {
-            new AlertDialog.Builder(this)
+            Ui.show(new AlertDialog.Builder(this)
                     .setTitle(R.string.home_decline_title)
                     .setMessage(getString(R.string.home_decline_message, ride.title))
                     .setPositiveButton(R.string.action_decline, (d, w) -> {
@@ -139,7 +139,7 @@ public class HomeActivity extends BaseActivity {
                         refresh();
                     })
                     .setNegativeButton(R.string.action_cancel, null)
-                    .show();
+                    );
         }
     }
 

@@ -85,7 +85,7 @@ public class SettingsActivity extends BaseActivity {
 
         cacheSize = findViewById(R.id.cacheSize);
         updateCache();
-        findViewById(R.id.btnClearCache).setOnClickListener(v -> new AlertDialog.Builder(this)
+        findViewById(R.id.btnClearCache).setOnClickListener(v -> Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.settings_clear_title)
                 .setMessage(R.string.settings_clear_message)
                 .setPositiveButton(R.string.settings_clear_cache, (d, w) -> {
@@ -93,7 +93,7 @@ public class SettingsActivity extends BaseActivity {
                     updateCache();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show());
+                ));
 
         if (BuildConfig.DEBUG) {
             findViewById(R.id.debugSection).setVisibility(View.VISIBLE);
@@ -161,13 +161,13 @@ public class SettingsActivity extends BaseActivity {
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, Ui.dp(this, 8), pad, 0);
         box.addView(text);
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.settings_report_problem)
                 .setView(box)
                 .setPositiveButton(R.string.friends_report_send, (d, w) ->
                         Ui.toast(this, text.getText().toString().trim().isEmpty() ? R.string.friends_report_needed : R.string.settings_report_thanks))
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     /** Debug : programme l'alarme de la sortie n°1 dans une minute avec AlarmManager.setAlarmClock. */

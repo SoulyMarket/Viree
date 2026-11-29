@@ -191,7 +191,7 @@ public class EmergencyContactsActivity extends BaseActivity {
     }
 
     private void confirmRemove(EmergencyContact contact) {
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.contacts_remove_title, contact.name))
                 .setMessage(R.string.contacts_remove_message)
                 .setPositiveButton(R.string.action_remove, (d, w) -> {
@@ -203,17 +203,17 @@ public class EmergencyContactsActivity extends BaseActivity {
                     refresh();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 
     private void showInfo(@Nullable EmergencyContact c) {
         if (c == null) return;
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(c.name)
                 .setMessage(getString(R.string.contacts_info_format, c.phone,
                         getString(c.primary ? R.string.contacts_info_primary : R.string.contacts_info_secondary)))
                 .setPositiveButton(R.string.action_ok, null)
-                .show();
+                );
     }
 
     private void showTestAlert() {
@@ -222,10 +222,10 @@ public class EmergencyContactsActivity extends BaseActivity {
             return;
         }
         String message = getString(R.string.contacts_test_message, Prefs.userName(this));
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.contacts_test_title)
                 .setMessage(getString(R.string.contacts_test_body, FakeData.contacts.size(), message))
                 .setPositiveButton(R.string.action_ok, null)
-                .show();
+                );
     }
 }

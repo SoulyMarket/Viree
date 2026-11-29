@@ -107,7 +107,7 @@ public class ProfileActivity extends BaseActivity {
     }
 
     private void confirmLogout() {
-        new AlertDialog.Builder(this)
+        Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.profile_logout_title)
                 .setMessage(R.string.profile_logout_message)
                 .setPositiveButton(R.string.profile_logout, (d, w) -> {
@@ -116,6 +116,6 @@ public class ProfileActivity extends BaseActivity {
                     startActivity(intent);
                 })
                 .setNegativeButton(R.string.action_cancel, null)
-                .show();
+                );
     }
 }
