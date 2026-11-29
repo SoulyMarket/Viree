@@ -2,22 +2,14 @@
 <!--
   Projet       : Viree
   Fichier      : modal_exit.xml
-  Description  : Fermeture d'un ecran plein ecran : fondu rapide avec leger retrecissement.
+  Description  : Fermeture d'un ecran plein ecran : la feuille redescend vers le bas.
   Responsable(s) :
     - Nom Prénom
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/accelerate_quad">
-    <scale
-        android:duration="240"
-        android:fromXScale="1.0"
-        android:fromYScale="1.0"
-        android:pivotX="50%"
-        android:pivotY="50%"
-        android:toXScale="0.94"
-        android:toYScale="0.94" />
-    <alpha
-        android:duration="240"
-        android:fromAlpha="1.0"
-        android:toAlpha="0.0" />
+    android:interpolator="@interpolator/ios_ease">
+    <translate
+        android:duration="300"
+        android:fromYDelta="0%p"
+        android:toYDelta="100%p" />
 </set>

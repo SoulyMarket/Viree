@@ -121,7 +121,7 @@ public class LiveRideActivity extends BaseActivity {
         findViewById(R.id.btnShowOnMap).setOnClickListener(v -> Ui.toast(this, R.string.live_showing_sara));
         setupSos();
         Ui.iconText((TextView) findViewById(R.id.btnSos), R.drawable.ic_rc_warning, 28);
-        Motion.pulse(findViewById(R.id.btnSos), 1.03f, 1100);
+        Motion.pulse(findViewById(R.id.btnSos), 1.02f, 1400);
         Ui.iconText((TextView) findViewById(R.id.alertCrash), R.drawable.ic_rc_crash, 30);
         Ui.iconText((TextView) findViewById(R.id.btnLiveChat), R.drawable.ic_rc_chat, 20);
         Ui.iconText((TextView) findViewById(R.id.btnShowOnMap), R.drawable.ic_rc_map, 20);

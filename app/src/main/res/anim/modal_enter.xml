@@ -2,23 +2,14 @@
 <!--
   Projet       : Viree
   Fichier      : modal_enter.xml
-  Description  : Ecran plein ecran important (alarme, crash) : il grandit depuis le centre avec un leger rebond.
+  Description  : Ouverture d'un ecran plein ecran (alarme, crash) : il monte depuis le bas comme une feuille iOS.
   Responsable(s) :
     - Nom Prénom
 -->
-<set xmlns:android="http://schemas.android.com/apk/res/android">
-    <scale
-        android:duration="420"
-        android:fromXScale="0.88"
-        android:fromYScale="0.88"
-        android:interpolator="@android:interpolator/overshoot"
-        android:pivotX="50%"
-        android:pivotY="50%"
-        android:toXScale="1.0"
-        android:toYScale="1.0" />
-    <alpha
-        android:duration="260"
-        android:fromAlpha="0.0"
-        android:interpolator="@android:interpolator/decelerate_quad"
-        android:toAlpha="1.0" />
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ios_ease">
+    <translate
+        android:duration="350"
+        android:fromYDelta="100%p"
+        android:toYDelta="0%p" />
 </set>

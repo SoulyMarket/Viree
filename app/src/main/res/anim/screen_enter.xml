@@ -2,18 +2,14 @@
 <!--
   Projet       : Viree
   Fichier      : screen_enter.xml
-  Description  : Transition d'entree d'un ecran : glissement depuis la droite avec fondu, courbe douce.
+  Description  : Ouverture d'un ecran (facon iOS) : le nouvel ecran glisse depuis la droite sur toute la largeur.
   Responsable(s) :
     - Nom Prénom
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/fast_out_slow_in">
+    android:interpolator="@interpolator/ios_ease">
     <translate
-        android:duration="340"
-        android:fromXDelta="14%"
-        android:toXDelta="0%" />
-    <alpha
-        android:duration="260"
-        android:fromAlpha="0.0"
-        android:toAlpha="1.0" />
+        android:duration="320"
+        android:fromXDelta="100%p"
+        android:toXDelta="0%p" />
 </set>

@@ -2,12 +2,12 @@
 <!--
   Projet       : Viree
   Fichier      : fade_in.xml
-  Description  : Fondu a l'ouverture, utilise pour passer d'un onglet de la barre du bas a un autre.
+  Description  : Fondu rapide (150 ms) a l'ouverture, utilise pour passer d'un onglet de la barre du bas a un autre.
   Responsable(s) :
     - Nom Prénom
 -->
 <alpha xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="220"
+    android:duration="150"
     android:fromAlpha="0.0"
     android:interpolator="@android:interpolator/decelerate_quad"
     android:toAlpha="1.0" />

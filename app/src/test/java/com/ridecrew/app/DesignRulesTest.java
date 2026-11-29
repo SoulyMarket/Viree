@@ -24,12 +24,12 @@ import java.util.stream.Stream;
 /** Tests JVM simples qui lisent les fichiers sources : ils echouent si une regle du design est cassee. */
 public class DesignRulesTest {
 
-    static File main() {
+    public static File main() {
         File f = new File("src/main");
         return f.exists() ? f : new File("app/src/main");
     }
 
-    static List<File> files(File dir, String... extensions) throws IOException {
+    public static List<File> files(File dir, String... extensions) throws IOException {
         List<File> out = new ArrayList<>();
         if (!dir.exists()) return out;
         try (Stream<java.nio.file.Path> s = Files.walk(dir.toPath())) {
@@ -43,7 +43,7 @@ public class DesignRulesTest {
         return out;
     }
 
-    static String text(File f) throws IOException {
+    public static String text(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : Viree
+  Fichier      : modal_hold.xml
+  Description  : Ecran qui reste immobile pendant qu'une feuille plein ecran monte ou descend par-dessus.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="350"
+    android:fromAlpha="1.0"
+    android:toAlpha="1.0" />

@@ -2,18 +2,18 @@
 <!--
   Projet       : Viree
   Fichier      : screen_pop_enter.xml
-  Description  : Retour a un ecran : il revient legerement depuis la gauche avec fondu.
+  Description  : Retour en arriere (facon iOS) : l'ecran precedent revient de la gauche en retrouvant sa luminosite.
   Responsable(s) :
     - Nom Prénom
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/fast_out_slow_in">
+    android:interpolator="@interpolator/ios_ease">
     <translate
-        android:duration="340"
-        android:fromXDelta="-8%"
-        android:toXDelta="0%" />
+        android:duration="320"
+        android:fromXDelta="-30%p"
+        android:toXDelta="0%p" />
     <alpha
-        android:duration="280"
-        android:fromAlpha="0.0"
+        android:duration="320"
+        android:fromAlpha="0.85"
         android:toAlpha="1.0" />
 </set>

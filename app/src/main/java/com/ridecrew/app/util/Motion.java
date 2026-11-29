@@ -38,6 +38,12 @@ import java.util.Locale;
  * en page. Toutes les animations sont coupees si l'utilisateur a desactive les animations dans les reglages Android.
  */
 public final class Motion {
+    public static final float PRESS_SCALE = 0.97f;
+    public static final float SPRING_DAMPING = 0.9f;
+    public static final int ENTER_RISE_DP = 12;
+    public static final long ENTER_STEP_MS = 40;
+    public static final int MAX_STAGGER = 8;
+
     private Motion() { }
 
     /** Faux si les animations sont desactivees (accessibilite) : on affiche alors l'etat final tout de suite. */
@@ -60,10 +66,10 @@ public final class Motion {
     public static void enter(final View v, long delayMs) {
         if (!enabled()) return;
         v.setAlpha(0f);
-        v.setTranslationY(dp(v, 20));
+        v.setTranslationY(dp(v, ENTER_RISE_DP));
         Runnable go = () -> {
-            v.animate().alpha(1f).setDuration(280).setInterpolator(new DecelerateInterpolator()).start();
-            spring(v, DynamicAnimation.TRANSLATION_Y, 0f, 200f, 0.78f);
+            v.animate().alpha(1f).setDuration(220).setInterpolator(new DecelerateInterpolator()).start();
+            spring(v, DynamicAnimation.TRANSLATION_Y, 0f, 450f, SPRING_DAMPING);
         };
         if (delayMs <= 0) v.post(go); else v.postDelayed(go, delayMs);
     }
@@ -71,10 +77,10 @@ public final class Motion {
     /** Entree en cascade des enfants visibles d'un conteneur (staggerChildren de Framer Motion). */
     public static void staggerChildren(ViewGroup parent, long stepMs) {
         int shown = 0;
-        for (int i = 0; i < parent.getChildCount() && shown < 14; i++) {
+        for (int i = 0; i < parent.getChildCount() && shown < MAX_STAGGER; i++) {
             View child = parent.getChildAt(i);
             if (child.getVisibility() != View.VISIBLE) continue;
-            enter(child, 40 + shown * stepMs);
+            enter(child, shown * stepMs);
             shown++;
         }
     }
@@ -84,7 +90,7 @@ public final class Motion {
         if (root == null || !enabled()) return;
         ScrollView scroll = findScroll(root);
         if (scroll != null && scroll.getChildCount() == 1 && scroll.getChildAt(0) instanceof ViewGroup) {
-            staggerChildren((ViewGroup) scroll.getChildAt(0), 55);
+            staggerChildren((ViewGroup) scroll.getChildAt(0), ENTER_STEP_MS);
         }
     }
 
@@ -106,13 +112,13 @@ public final class Motion {
         v.setOnTouchListener((view, e) -> {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    spring(view, DynamicAnimation.SCALE_X, 0.96f, 1000f, 0.6f);
-                    spring(view, DynamicAnimation.SCALE_Y, 0.96f, 1000f, 0.6f);
+                    spring(view, DynamicAnimation.SCALE_X, PRESS_SCALE, 1500f, 0.95f);
+                    spring(view, DynamicAnimation.SCALE_Y, PRESS_SCALE, 1500f, 0.95f);
                     break;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    spring(view, DynamicAnimation.SCALE_X, 1f, 500f, 0.45f);
-                    spring(view, DynamicAnimation.SCALE_Y, 1f, 500f, 0.45f);
+                    spring(view, DynamicAnimation.SCALE_X, 1f, 800f, SPRING_DAMPING);
+                    spring(view, DynamicAnimation.SCALE_Y, 1f, 800f, SPRING_DAMPING);
                     break;
                 default:
                     break;
@@ -136,23 +142,23 @@ public final class Motion {
     /** Rebond d'apparition : la vue part a 82 % et se stabilise avec un ressort nerveux. */
     public static void pop(View v) {
         if (!enabled()) return;
-        v.setScaleX(0.82f);
-        v.setScaleY(0.82f);
-        spring(v, DynamicAnimation.SCALE_X, 1f, 380f, 0.45f);
-        spring(v, DynamicAnimation.SCALE_Y, 1f, 380f, 0.45f);
+        v.setScaleX(0.94f);
+        v.setScaleY(0.94f);
+        spring(v, DynamicAnimation.SCALE_X, 1f, 500f, SPRING_DAMPING);
+        spring(v, DynamicAnimation.SCALE_Y, 1f, 500f, SPRING_DAMPING);
     }
 
     /** Apparition d'une bulle de chat : fondu, montee et leger agrandissement. */
     public static void popIn(View v) {
         if (!enabled()) return;
         v.setAlpha(0f);
-        v.setTranslationY(dp(v, 18));
-        v.setScaleX(0.92f);
-        v.setScaleY(0.92f);
-        v.animate().alpha(1f).setDuration(220).start();
-        spring(v, DynamicAnimation.TRANSLATION_Y, 0f, 380f, 0.62f);
-        spring(v, DynamicAnimation.SCALE_X, 1f, 380f, 0.62f);
-        spring(v, DynamicAnimation.SCALE_Y, 1f, 380f, 0.62f);
+        v.setTranslationY(dp(v, ENTER_RISE_DP));
+        v.setScaleX(0.96f);
+        v.setScaleY(0.96f);
+        v.animate().alpha(1f).setDuration(180).start();
+        spring(v, DynamicAnimation.TRANSLATION_Y, 0f, 500f, SPRING_DAMPING);
+        spring(v, DynamicAnimation.SCALE_X, 1f, 500f, SPRING_DAMPING);
+        spring(v, DynamicAnimation.SCALE_Y, 1f, 500f, SPRING_DAMPING);
     }
 
     /** Pulsation continue (alarme, SOS). Elle s'arrete d'elle-meme quand la vue quitte l'ecran. */
@@ -165,17 +171,6 @@ public final class Motion {
         a.setRepeatCount(ValueAnimator.INFINITE);
         a.setRepeatMode(ValueAnimator.REVERSE);
         a.setInterpolator(new AccelerateDecelerateInterpolator());
-        a.start();
-        stopWhenDetached(v, a);
-        return a;
-    }
-
-    /** Petite secousse reguliere (sonnerie de reveil) : un balancement de 0,9 s puis une pause. */
-    public static ObjectAnimator wiggle(final View v) {
-        if (!enabled()) return null;
-        final ObjectAnimator a = ObjectAnimator.ofFloat(v, View.ROTATION, 0f, -14f, 12f, -9f, 6f, -3f, 0f, 0f, 0f, 0f, 0f);
-        a.setDuration(2800);
-        a.setRepeatCount(ValueAnimator.INFINITE);
         a.start();
         stopWhenDetached(v, a);
         return a;

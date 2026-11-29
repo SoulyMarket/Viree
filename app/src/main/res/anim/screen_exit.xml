@@ -2,18 +2,18 @@
 <!--
   Projet       : Viree
   Fichier      : screen_exit.xml
-  Description  : Transition de sortie d'un ecran recouvert : leger recul vers la gauche avec fondu partiel.
+  Description  : Ecran recouvert (facon iOS) : il recule de 30 % vers la gauche en s'assombrissant legerement.
   Responsable(s) :
     - Nom Prénom
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/fast_out_slow_in">
+    android:interpolator="@interpolator/ios_ease">
     <translate
-        android:duration="340"
-        android:fromXDelta="0%"
-        android:toXDelta="-8%" />
+        android:duration="320"
+        android:fromXDelta="0%p"
+        android:toXDelta="-30%p" />
     <alpha
-        android:duration="300"
+        android:duration="320"
         android:fromAlpha="1.0"
-        android:toAlpha="0.0" />
+        android:toAlpha="0.85" />
 </set>

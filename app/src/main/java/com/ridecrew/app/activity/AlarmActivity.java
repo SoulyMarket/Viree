@@ -94,8 +94,7 @@ public class AlarmActivity extends BaseActivity {
                 .setNegativeButton(R.string.action_cancel, null)
                 .show());
 
-        Motion.wiggle(findViewById(R.id.alarmIcon));
-        Motion.pulse(findViewById(R.id.alarmClock), 1.04f, 1100);
+        Motion.pulse(findViewById(R.id.alarmClock), 1.02f, 1400);
         sound = new AlertSound(this);
         sound.start(false);
         handler.postDelayed(timeout, TIMEOUT_MS);

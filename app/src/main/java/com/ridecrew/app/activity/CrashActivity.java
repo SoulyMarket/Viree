@@ -76,7 +76,7 @@ public class CrashActivity extends BaseActivity {
         slide = findViewById(R.id.slideOkay);
         slide.setTrackBorder(getColor(R.color.selected_border), 2 * getResources().getDisplayMetrics().density);
 
-        Motion.pulse(findViewById(R.id.crashIcon), 1.12f, 700);
+        Motion.pulse(findViewById(R.id.crashIcon), 1.06f, 900);
         sound = new AlertSound(this);
         sound.start(true);   // volume maximum sur le flux alarme + vibration continue
 

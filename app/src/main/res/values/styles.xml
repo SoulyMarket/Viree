@@ -239,10 +239,12 @@
         <item name="android:taskToBackExitAnimation">@anim/screen_pop_exit</item>
     </style>
 
-    <!-- Alarme et crash : l'ecran grandit depuis le centre -->
+    <!-- Alarme et crash : l'ecran monte depuis le bas comme une feuille iOS -->
     <style name="Animation.RideCrew.Modal" parent="Animation.RideCrew">
         <item name="android:activityOpenEnterAnimation">@anim/modal_enter</item>
         <item name="android:activityCloseExitAnimation">@anim/modal_exit</item>
+        <item name="android:activityOpenExitAnimation">@anim/modal_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/modal_hold</item>
         <item name="android:taskOpenEnterAnimation">@anim/modal_enter</item>
         <item name="android:taskToFrontEnterAnimation">@anim/modal_enter</item>
     </style>
