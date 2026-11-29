@@ -93,7 +93,7 @@
             </LinearLayout>
 
             <TextView
-                style="@style/Text.Section17"
+                style="@style/Text.Eyebrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"

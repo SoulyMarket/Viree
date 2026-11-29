@@ -22,6 +22,7 @@ import android.widget.TextView;
 import com.ridecrew.app.DesignRulesTest;
 
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -39,6 +40,15 @@ import java.time.Duration;
 @Config(sdk = 34)
 public class MotionTest {
 
+    @Before
+    public void startWithNormalAnimations() throws Exception {
+        setAnimationScale(1f);
+        // Le gestionnaire d'animations des ressorts garde un Choreographer d'un test precedent : on le recree pour chaque test.
+        java.lang.reflect.Field f = Class.forName("androidx.dynamicanimation.animation.AnimationHandler").getDeclaredField("sAnimatorHandler");
+        f.setAccessible(true);
+        ((ThreadLocal<?>) f.get(null)).remove();
+    }
+
     @After
     public void restoreAnimations() throws Exception {
         setAnimationScale(1f);
@@ -53,6 +63,11 @@ public class MotionTest {
         return MotionEvent.obtain(t, t, action, 5f, 5f, 0);
     }
 
+    /** Fait avancer l'horloge image par image (16 ms), comme le ferait l'ecran, pour que le ressort soit rejoue de facon fiable. */
+    private static void frames(int count) {
+        for (int i = 0; i < count; i++) Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMillis(16));
+    }
+
     @Test
     public void pressScaleIsSubtle() {
         assertEquals(0.97f, Motion.PRESS_SCALE, 0.0001f);
@@ -61,11 +76,11 @@ public class MotionTest {
         a.setContentView(b);
         Motion.pressable(b);
         b.dispatchTouchEvent(touch(MotionEvent.ACTION_DOWN));
-        Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMillis(600));
+        frames(60);
         assertEquals(0.97f, b.getScaleX(), 0.01f);
         assertTrue("jamais en dessous de 0,96", b.getScaleX() >= 0.96f);
         b.dispatchTouchEvent(touch(MotionEvent.ACTION_UP));
-        Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMillis(800));
+        frames(80);
         assertEquals(1f, b.getScaleX(), 0.01f);
     }
 
