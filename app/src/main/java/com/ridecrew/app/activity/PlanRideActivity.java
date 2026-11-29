@@ -49,7 +49,7 @@ import java.util.List;
 /**
  * Cree une sortie (party) : champs de saisie, choix de la date et de l'heure, mode de route en grille de cinq tuiles,
  * apercu des routes (activite RoutePreviewActivity, resultat renvoye par setResult) et selection des amis a inviter.
- * "Create party and send invites" ajoute la sortie aux donnees fictives et ouvre le chat du groupe.
+ * « Créer le groupe et envoyer les invitations » ajoute la sortie aux donnees fictives et ouvre le chat du groupe.
  */
 public class PlanRideActivity extends BaseActivity {
     private static final String STATE_MODE = "mode";
@@ -253,7 +253,7 @@ public class PlanRideActivity extends BaseActivity {
         }
         ride.distanceKm = routeKm > 0 ? routeKm : 60;
         ride.durationMin = (int) (ride.distanceKm * 1.4);
-        ride.members.add(new Member("You", Member.ROLE_LEADER, Member.ACCEPTED, true));
+        ride.members.add(new Member("Moi", Member.ROLE_LEADER, Member.ACCEPTED, true));
         SparseBooleanArray checked = friendList.getCheckedItemPositions();
         for (int i = 0; i < pickable.size(); i++) {
             if (checked.get(i)) ride.members.add(new Member(pickable.get(i).name, Member.ROLE_MEMBER, Member.INVITED, false));

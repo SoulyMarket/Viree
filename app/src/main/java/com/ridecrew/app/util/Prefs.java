@@ -58,7 +58,7 @@ public final class Prefs {
     }
 
     public static String userName(Context c) {
-        return sp(c).getString(USER_NAME, "Rider");
+        return sp(c).getString(USER_NAME, "Motard");
     }
 
     public static void setUserName(Context c, String name) {

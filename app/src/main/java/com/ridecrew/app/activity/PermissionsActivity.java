@@ -40,9 +40,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Chaque ligne explique pourquoi la permission sert, affiche son etat et propose "Fix" quand elle est refusee.
+ * Chaque ligne explique pourquoi la permission sert, affiche son etat et propose « Corriger » quand elle est refusee.
  * Les permissions d'execution ouvrent la boite de dialogue du systeme ; les autres ouvrent la bonne page de reglages.
- * "Allow everything" les parcourt une par une. L'etat est relu a chaque retour sur l'ecran (onResume).
+ * « Tout autoriser » les parcourt une par une. L'etat est relu a chaque retour sur l'ecran (onResume).
  */
 public class PermissionsActivity extends BaseActivity {
 

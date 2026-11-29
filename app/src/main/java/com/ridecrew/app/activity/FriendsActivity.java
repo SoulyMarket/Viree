@@ -62,8 +62,8 @@ public class FriendsActivity extends BaseActivity {
     protected void onReady(@Nullable Bundle savedInstanceState) {
         FakeData.init();
         setTitle(R.string.friends_title);
-        directory.add(new Friend("Karim", "karim_t", "Fes", Friend.NONE));
-        directory.add(new Friend("Meriem", "meriem_a", "Tangier", Friend.NONE));
+        directory.add(new Friend("Karim", "karim_t", "Fès", Friend.NONE));
+        directory.add(new Friend("Meriem", "meriem_a", "Tanger", Friend.NONE));
         directory.add(new Friend("Hamza", "hamza_s", "Ouarzazate", Friend.NONE));
 
         FriendAdapter.Listener listener = new FriendAdapter.Listener() {

@@ -10,7 +10,7 @@ package com.ridecrew.app.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Une sortie de groupe ("party"). */
+/** Une sortie de groupe (« groupe »). */
 public class Ride {
     public final int id;
     public String title;
@@ -63,7 +63,7 @@ public class Ride {
         StringBuilder sb = new StringBuilder();
         for (Member m : members) {
             if (sb.length() > 0) sb.append(", ");
-            sb.append(m.me ? "You" : m.name);
+            sb.append(m.me ? "Vous" : m.name);
         }
         return sb.toString();
     }

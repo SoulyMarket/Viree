@@ -25,7 +25,7 @@ import com.ridecrew.app.util.Ui;
 
 /**
  * Profil du motard. Utilise comme onglet "Profile", et comme deuxieme etape du parcours d'inscription
- * (extra ONBOARDING) ou les liens sont masques et le bouton devient "Save and continue".
+ * (extra ONBOARDING) ou les liens sont masques et le bouton devient « Enregistrer et continuer ».
  */
 public class ProfileActivity extends BaseActivity {
     private boolean onboarding;

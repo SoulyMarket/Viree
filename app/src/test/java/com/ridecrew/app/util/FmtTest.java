@@ -14,8 +14,8 @@ import org.junit.Test;
 public class FmtTest {
     @Test
     public void kilometres_use_one_decimal_below_100() {
-        assertEquals("62.0 km", Fmt.km(62.0));
-        assertEquals("8.5 km", Fmt.km(8.5));
+        assertEquals("62,0 km", Fmt.km(62.0));
+        assertEquals("8,5 km", Fmt.km(8.5));
     }
 
     @Test

@@ -214,7 +214,7 @@ public class RideDetailsActivity extends BaseActivity {
             openChat();
             return true;
         } else if (id == R.id.action_demo_soon) {
-            // Pour la demonstration : ramene le depart a dans 10 minutes pour activer "Start ride".
+            // Pour la demonstration : ramene le depart a dans 10 minutes pour activer « Démarrer la sortie ».
             ride.startMillis = System.currentTimeMillis() + 10 * 60 * 1000L;
             bind();
             return true;

@@ -1,7 +1,7 @@
 /*
  * Projet       : RideCrew
  * Fichier      : SettingsActivity.java
- * Description  : Reglages "Privacy and maps" : interrupteurs, Spinner du compte a rebours, cache cartes, signalement et outils de debug.
+ * Description  : Reglages « Confidentialité et cartes » : interrupteurs, Spinner du compte a rebours, cache cartes, signalement et outils de debug.
  * Responsable(s) :
  *   - Nom Prénom
  */
@@ -39,7 +39,7 @@ import com.ridecrew.app.util.Ui;
 import java.util.Locale;
 
 /**
- * Reglages de confidentialite et de securite. "Share live location" n'a de sens que pendant une sortie : hors sortie
+ * Reglages de confidentialite et de securite. « Partager ma position en direct » n'a de sens que pendant une sortie : hors sortie
  * l'interrupteur est desactive. La section debug n'existe que dans les builds de debogage (BuildConfig.DEBUG).
  */
 public class SettingsActivity extends BaseActivity {
@@ -145,7 +145,7 @@ public class SettingsActivity extends BaseActivity {
 
     private void updateCache() {
         double mb = Double.parseDouble(Prefs.getString(this, KEY_CACHE_MB, "38.4"));
-        cacheSize.setText(getString(R.string.settings_cache_size, String.format(Locale.US, "%.1f", mb)));
+        cacheSize.setText(getString(R.string.settings_cache_size, String.format(Locale.FRANCE, "%.1f", mb)));
     }
 
     private void showReportProblem() {

@@ -116,7 +116,7 @@ public class CrashActivity extends BaseActivity {
         showSafe(getString(R.string.crash_glad_okay), false);
     }
 
-    /** Fin du compte a rebours ou "Send help now" : contacts et groupe sont alertes. */
+    /** Fin du compte a rebours ou « Envoyer les secours maintenant » : contacts et groupe sont alertes. */
     private void sendAlert() {
         if (state != WAITING) return;
         cancelTimer();

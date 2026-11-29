@@ -21,24 +21,24 @@ public final class Fmt {
     private Fmt() { }
 
     public static String time(long millis) {
-        return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(millis));
+        return new SimpleDateFormat("HH:mm", Locale.FRENCH).format(new Date(millis));
     }
 
     public static String dayTime(long millis) {
-        return new SimpleDateFormat("EEE d MMM, HH:mm", Locale.getDefault()).format(new Date(millis));
+        return new SimpleDateFormat("EEE d MMM, HH:mm", Locale.FRENCH).format(new Date(millis));
     }
 
     public static String day(long millis) {
-        return new SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(new Date(millis));
+        return new SimpleDateFormat("EEE d MMM", Locale.FRENCH).format(new Date(millis));
     }
 
     /** "SAT 07:30" pour l'etiquette de la prochaine sortie. */
     public static String shortDayTime(long millis) {
-        return new SimpleDateFormat("EEE HH:mm", Locale.getDefault()).format(new Date(millis)).toUpperCase(Locale.getDefault());
+        return new SimpleDateFormat("EEE HH:mm", Locale.FRENCH).format(new Date(millis)).toUpperCase(Locale.FRENCH);
     }
 
     public static String km(double km) {
-        return km >= 100 ? String.format(Locale.US, "%.0f km", km) : String.format(Locale.US, "%.1f km", km);
+        return km >= 100 ? String.format(Locale.FRANCE, "%.0f km", km) : String.format(Locale.FRANCE, "%.1f km", km);
     }
 
     public static String duration(int minutes) {

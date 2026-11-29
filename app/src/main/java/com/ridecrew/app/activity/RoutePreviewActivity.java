@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * Recoit MODE et DESTINATION par Intent, affiche jusqu'a trois routes (la meilleure pour le mode en couleur de route,
  * les autres en gris) et renvoie la route choisie a l'ecran de planification avec setResult().
- * Les routes sont fictives ; le calcul reel (OpenRouteService, notation par regles "Smart route") viendra plus tard.
+ * Les routes sont fictives ; le calcul reel (OpenRouteService, notation par regles « Route intelligente ») viendra plus tard.
  */
 public class RoutePreviewActivity extends BaseActivity {
     private List<RouteOption> options;

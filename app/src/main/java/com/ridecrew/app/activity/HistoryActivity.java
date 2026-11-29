@@ -65,8 +65,8 @@ public class HistoryActivity extends BaseActivity {
         final RatingBar stars = findViewById(R.id.ratingStars);
         if (!FakeData.history.isEmpty()) {
             HistoryEntry last = FakeData.history.get(0);
-            surface.check("Bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);
-            traffic.check("Busy".equals(last.traffic) ? R.id.trafficBusy : R.id.trafficQuiet);
+            surface.check("bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);
+            traffic.check("busy".equals(last.traffic) ? R.id.trafficBusy : R.id.trafficQuiet);
             stars.setRating(last.stars);
         }
         findViewById(R.id.btnSaveRating).setOnClickListener(v -> {
@@ -75,8 +75,8 @@ public class HistoryActivity extends BaseActivity {
                 return;
             }
             HistoryEntry last = FakeData.history.get(0);
-            last.surface = surface.getCheckedRadioButtonId() == R.id.surfaceBad ? "Bad" : "Good";
-            last.traffic = traffic.getCheckedRadioButtonId() == R.id.trafficBusy ? "Busy" : "Quiet";
+            last.surface = surface.getCheckedRadioButtonId() == R.id.surfaceBad ? "bad" : "good";
+            last.traffic = traffic.getCheckedRadioButtonId() == R.id.trafficBusy ? "busy" : "quiet";
             last.stars = Math.max(1, (int) stars.getRating());
             stars.setRating(last.stars);
             Ui.toast(this, R.string.history_rating_saved);
@@ -106,9 +106,18 @@ public class HistoryActivity extends BaseActivity {
             longest = Math.max(longest, h.distanceKm);
         }
         ((TextView) findViewById(R.id.totalRides)).setText(String.valueOf(FakeData.history.size()));
-        ((TextView) findViewById(R.id.totalKm)).setText(String.format(Locale.US, "%.0f", km));
-        ((TextView) findViewById(R.id.totalHours)).setText(String.format(Locale.US, "%.1f", minutes / 60.0));
-        ((TextView) findViewById(R.id.totalLongest)).setText(String.format(Locale.US, "%.0f", longest));
+        ((TextView) findViewById(R.id.totalKm)).setText(String.format(Locale.FRANCE, "%.0f", km));
+        ((TextView) findViewById(R.id.totalHours)).setText(String.format(Locale.FRANCE, "%.1f", minutes / 60.0));
+        ((TextView) findViewById(R.id.totalLongest)).setText(String.format(Locale.FRANCE, "%.0f", longest));
+    }
+
+    /** Les notes sont stockees sans langue ("good", "bad", "quiet", "busy") et traduites a l'affichage. */
+    private String surfaceLabel(String value) {
+        return getString("bad".equals(value) ? R.string.history_bad : R.string.history_good).toLowerCase(java.util.Locale.FRENCH);
+    }
+
+    private String trafficLabel(String value) {
+        return getString("busy".equals(value) ? R.string.history_busy : R.string.history_quiet).toLowerCase(java.util.Locale.FRENCH);
     }
 
     private void showDetail(int position) {
@@ -116,7 +125,7 @@ public class HistoryActivity extends BaseActivity {
         adapter.setSelected(position);
         findViewById(R.id.historyDetail).setVisibility(View.VISIBLE);
         ((TextView) findViewById(R.id.detailTitle)).setText(h.title);
-        String rating = h.stars > 0 ? getString(R.string.history_rating_line, h.stars, h.surface, h.traffic) : getString(R.string.history_not_rated);
+        String rating = h.stars > 0 ? getString(R.string.history_rating_line, h.stars, surfaceLabel(h.surface), trafficLabel(h.traffic)) : getString(R.string.history_not_rated);
         ((TextView) findViewById(R.id.detailStats)).setText(getString(R.string.history_detail, Fmt.day(h.dateMillis), h.topSpeedKmh, rating));
         RideMapView map = findViewById(R.id.trackMap);
         map.setRoutes(Collections.singletonList(new RideMapView.Route(h.track, true)));

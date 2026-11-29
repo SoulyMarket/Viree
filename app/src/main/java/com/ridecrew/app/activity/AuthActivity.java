@@ -25,7 +25,7 @@ import com.ridecrew.app.util.Prefs;
 import java.util.regex.Pattern;
 
 /**
- * Premier ecran de l'application. Deux modes dans la meme activite : "Log in" et "Create account".
+ * Premier ecran de l'application. Deux modes dans la meme activite : « Se connecter » et « Créer un compte ».
  * Apres une inscription on enchaine sur les contacts d'urgence, puis le profil, puis les permissions.
  * L'authentification reelle (Firebase) viendra dans une etape ulterieure : ici les champs sont seulement valides.
  */
