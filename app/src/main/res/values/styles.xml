@@ -25,6 +25,7 @@
         <item name="android:textViewStyle">@style/Text.Body</item>
         <item name="android:buttonStyle">@style/Widget.RC.Button.Primary</item>
         <item name="android:editTextStyle">@style/Widget.RC.Input</item>
+        <item name="editTextStyle">@style/Widget.RC.Input</item>
         <item name="alertDialogTheme">@style/Theme.RideCrew.Dialog</item>
         <item name="android:popupMenuStyle">@style/Widget.RC.PopupMenu</item>
         <item name="popupMenuStyle">@style/Widget.RC.PopupMenu</item>

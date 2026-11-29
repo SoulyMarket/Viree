@@ -132,6 +132,37 @@ public class DesignRulesTest {
                 Integer.parseInt(size.group(1)) <= 22);
     }
 
+    /** AppCompat gonfle EditText en AppCompatEditText, qui lit l'attribut editTextStyle (sans prefixe android:) : sans lui les champs restent soulignes. */
+    @Test
+    public void editTextsUseTheGlassInputStyle() throws IOException {
+        String styles = text(new File(main(), "res/values/styles.xml"));
+        assertTrue(styles.contains("<item name=\"editTextStyle\">@style/Widget.RC.Input</item>"));
+    }
+
+    /** Une rangee horizontale de boutons doit avoir baselineAligned=false, sinon un bouton a deux lignes est rogne. */
+    @Test
+    public void buttonRowsAreNotBaselineAligned() throws IOException {
+        java.util.regex.Pattern row = java.util.regex.Pattern.compile(
+                "<LinearLayout\\b([^>]*android:orientation=\"horizontal\"[^>]*)>\\s*(?:<!--.*?-->\\s*)*<Button", java.util.regex.Pattern.DOTALL);
+        List<String> offenders = new ArrayList<>();
+        for (File f : files(new File(main(), "res/layout"), ".xml")) {
+            java.util.regex.Matcher m = row.matcher(text(f));
+            while (m.find()) if (!m.group(1).contains("baselineAligned=\"false\"")) offenders.add(f.getName());
+        }
+        assertEquals("Rangees de boutons alignees sur la ligne de base : " + offenders, 0, offenders.size());
+    }
+
+    @Test
+    public void scrollViewsHideTheirScrollbar() throws IOException {
+        java.util.regex.Pattern sv = java.util.regex.Pattern.compile("<ScrollView\\b([^>]*)>", java.util.regex.Pattern.DOTALL);
+        List<String> offenders = new ArrayList<>();
+        for (File f : files(new File(main(), "res/layout"), ".xml")) {
+            java.util.regex.Matcher m = sv.matcher(text(f));
+            while (m.find()) if (!m.group(1).contains("android:scrollbars=\"none\"")) offenders.add(f.getName());
+        }
+        assertEquals("ScrollView avec barre visible : " + offenders, 0, offenders.size());
+    }
+
     @Test
     public void arimoFontFilesExist() {
         for (String name : new String[]{"arimo_regular.ttf", "arimo_bold.ttf"}) {

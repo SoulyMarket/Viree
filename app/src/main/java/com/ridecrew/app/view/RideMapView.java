@@ -82,6 +82,9 @@ public class RideMapView extends View {
     private final Paint selfFill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pulsePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint labelChipPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.RectF labelChip = new android.graphics.RectF();
+    private final List<android.graphics.RectF> placedLabels = new ArrayList<>();
     private final Paint pinPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final Path segment = new Path();
@@ -135,6 +138,8 @@ public class RideMapView extends View {
         pulsePaint.setStrokeWidth(2f * density);
         pinPaint.setColor(ContextCompat.getColor(context, R.color.accent));
         textPaint.setColor(ContextCompat.getColor(context, R.color.text_primary));
+        labelChipPaint.setColor(ContextCompat.getColor(context, R.color.map_bg));
+        labelChipPaint.setAlpha(210);
         textPaint.setTextSize(13f * getResources().getDisplayMetrics().scaledDensity);
         Typeface inter = ResourcesCompat.getFont(context, R.font.arimo_bold);
         if (inter != null) textPaint.setTypeface(inter);
@@ -355,6 +360,11 @@ public class RideMapView extends View {
         // Motards : d'abord les autres, puis l'utilisateur au-dessus.
         for (int i = 0; i < riders.size() && i < dispX.length; i++) if (!riders.get(i).self) drawRider(canvas, i, w, h);
         for (int i = 0; i < riders.size() && i < dispX.length; i++) if (riders.get(i).self) drawRider(canvas, i, w, h);
+
+        // Etiquettes en dernier (au-dessus de tous les points) : l utilisateur d abord, les autres evitent les etiquettes deja posees.
+        placedLabels.clear();
+        for (int i = 0; i < riders.size() && i < dispX.length; i++) if (riders.get(i).self) drawLabel(canvas, i, w, h);
+        for (int i = 0; i < riders.size() && i < dispX.length; i++) if (!riders.get(i).self) drawLabel(canvas, i, w, h);
     }
 
     private void drawRoad(Canvas canvas, float w, float h, float... pts) {
@@ -403,7 +413,35 @@ public class RideMapView extends View {
             canvas.drawCircle(cx, cy, 13f * density, dotFill);
             canvas.drawCircle(cx, cy, 13f * density, dotStroke);
         }
-        canvas.drawText(r.label, cx + 18f * density, cy + 5f * density, textPaint);
+    }
+
+    /** Etiquette d un motard : posee a droite du point (a gauche pres du bord), sur une pastille sombre, et remontee tant qu elle toucherait une etiquette deja posee. */
+    private void drawLabel(Canvas canvas, int i, float w, float h) {
+        Rider r = riders.get(i);
+        float cx = dispX[i] * w;
+        float cy = dispY[i] * h;
+        float textWidth = textPaint.measureText(r.label);
+        boolean flip = cx + 18f * density + textWidth > w - 8f * density;
+        float tx = flip ? cx - 18f * density - textWidth : cx + 18f * density;
+        float ty = Math.min(h - 8f * density, cy + 5f * density);
+        float pad = 6f * density;
+        float step = 20f * density;
+        labelChip.set(tx - pad, ty - 14f * density, tx + textWidth + pad, ty + 5f * density);
+        boolean moved = true;
+        for (int guard = 0; moved && guard < 8; guard++) {
+            moved = false;
+            for (android.graphics.RectF other : placedLabels) {
+                if (android.graphics.RectF.intersects(labelChip, other)) {
+                    labelChip.offset(0f, -step);
+                    ty -= step;
+                    moved = true;
+                    break;
+                }
+            }
+        }
+        placedLabels.add(new android.graphics.RectF(labelChip));
+        canvas.drawRoundRect(labelChip, 10f * density, 10f * density, labelChipPaint);
+        canvas.drawText(r.label, tx, ty, textPaint);
     }
 
     @Override
