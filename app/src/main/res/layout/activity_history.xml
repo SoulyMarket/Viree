@@ -42,10 +42,14 @@
                         android:layout_marginBottom="10dp">
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/totalRides"
                             style="@style/Text.Heading22" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:layout_marginTop="4dp"
                             android:text="@string/history_rides" />
@@ -57,10 +61,14 @@
                         android:layout_marginBottom="10dp">
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/totalKm"
                             style="@style/Text.Heading22" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:layout_marginTop="4dp"
                             android:text="@string/history_total_km" />
@@ -74,10 +82,14 @@
                         android:layout_marginRight="5dp">
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/totalHours"
                             style="@style/Text.Heading22" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:layout_marginTop="4dp"
                             android:text="@string/history_hours" />
@@ -88,10 +100,14 @@
                         android:layout_marginLeft="5dp">
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/totalLongest"
                             style="@style/Text.Heading22" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:layout_marginTop="4dp"
                             android:text="@string/history_longest" />

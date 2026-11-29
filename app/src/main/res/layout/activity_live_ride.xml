@@ -23,6 +23,8 @@
         android:paddingBottom="14dp">
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:id="@+id/bannerLabel"
             style="@style/Text.Label" />
 
@@ -78,14 +80,20 @@
                     <TableRow>
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/statSpeed"
                             style="@style/Text.Stat30" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/statKmLeft"
                             style="@style/Text.Stat30" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:id="@+id/statEta"
                             style="@style/Text.Stat30" />
                     </TableRow>
@@ -93,16 +101,22 @@
                     <TableRow>
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:gravity="center"
                             android:text="@string/live_speed_unit" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:gravity="center"
                             android:text="@string/live_km_left" />
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             style="@style/Text.Caption12"
                             android:gravity="center"
                             android:text="@string/live_arrival" />
