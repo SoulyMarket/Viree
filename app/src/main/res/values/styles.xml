@@ -21,6 +21,7 @@
         <item name="android:statusBarColor">@color/transparent</item>
         <item name="android:navigationBarColor">@color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@style/Animation.RideCrew</item>
         <item name="android:textViewStyle">@style/Text.Body</item>
         <item name="android:buttonStyle">@style/Widget.RC.Button.Primary</item>
         <item name="android:editTextStyle">@style/Widget.RC.Input</item>
@@ -202,5 +203,31 @@
         <item name="android:paddingRight">16dp</item>
         <item name="android:paddingTop">14dp</item>
         <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <!-- ===== Animations de transition entre ecrans ===== -->
+    <style name="Animation.RideCrew" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_pop_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_pop_exit</item>
+        <item name="android:taskOpenEnterAnimation">@anim/screen_enter</item>
+        <item name="android:taskOpenExitAnimation">@anim/screen_exit</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/screen_enter</item>
+        <item name="android:taskToFrontExitAnimation">@anim/screen_exit</item>
+        <item name="android:taskToBackEnterAnimation">@anim/screen_pop_enter</item>
+        <item name="android:taskToBackExitAnimation">@anim/screen_pop_exit</item>
+    </style>
+
+    <!-- Alarme et crash : l'ecran grandit depuis le centre -->
+    <style name="Animation.RideCrew.Modal" parent="Animation.RideCrew">
+        <item name="android:activityOpenEnterAnimation">@anim/modal_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/modal_exit</item>
+        <item name="android:taskOpenEnterAnimation">@anim/modal_enter</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/modal_enter</item>
+    </style>
+
+    <style name="Theme.RideCrew.Modal" parent="Theme.RideCrew">
+        <item name="android:windowAnimationStyle">@style/Animation.RideCrew.Modal</item>
     </style>
 </resources>

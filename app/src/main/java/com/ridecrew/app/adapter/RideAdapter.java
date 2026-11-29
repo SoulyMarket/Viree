@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import com.ridecrew.app.R;
 import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Motion;
 
 import java.util.List;
 
@@ -58,6 +59,8 @@ public class RideAdapter extends ArrayAdapter<Ride> {
             case INVITATION:
                 subtitle.setText(getContext().getString(R.string.home_invited_by, ride.inviter, Fmt.dayTime(ride.startMillis)));
                 actions.setVisibility(View.VISIBLE);
+                Motion.pressable(row.findViewById(R.id.btnAccept));
+                Motion.pressable(row.findViewById(R.id.btnDecline));
                 row.findViewById(R.id.btnAccept).setOnClickListener(v -> {
                     if (answerListener != null) answerListener.onAnswer(ride, true);
                 });

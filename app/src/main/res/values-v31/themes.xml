@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : themes.xml
+  Description  : Theme pour Android 12 et plus : ecran de demarrage sombre avec le logo de l'application.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <style name="Theme.RideCrew" parent="Theme.RideCrew.Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:windowSplashScreenBackground">@color/bg_end</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_art</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/primary_pressed</item>
+    </style>
+</resources>

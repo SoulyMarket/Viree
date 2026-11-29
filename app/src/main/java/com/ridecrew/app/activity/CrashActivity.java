@@ -21,6 +21,8 @@ import com.ridecrew.app.data.FakeData;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.util.AlertSound;
 import com.ridecrew.app.util.Extras;
+import com.ridecrew.app.util.Motion;
+import com.ridecrew.app.view.CountdownRingView;
 import com.ridecrew.app.util.Prefs;
 import com.ridecrew.app.view.GradientBackground;
 import com.ridecrew.app.view.SlideToConfirmView;
@@ -74,6 +76,7 @@ public class CrashActivity extends BaseActivity {
         slide = findViewById(R.id.slideOkay);
         slide.setTrackBorder(getColor(R.color.selected_border), 2 * getResources().getDisplayMetrics().density);
 
+        Motion.pulse(findViewById(R.id.crashIcon), 1.12f, 700);
         sound = new AlertSound(this);
         sound.start(true);   // volume maximum sur le flux alarme + vibration continue
 
@@ -93,10 +96,12 @@ public class CrashActivity extends BaseActivity {
 
     private void startCountdown(final int totalSeconds) {
         seconds.setText(String.valueOf(totalSeconds));
+        ((CountdownRingView) findViewById(R.id.crashRing)).start(totalSeconds * 1000L);
         timer = new CountDownTimer(totalSeconds * 1000L, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
                 seconds.setText(String.valueOf((millisUntilFinished + 999) / 1000));
+                Motion.pop(seconds);
             }
 
             @Override
@@ -120,6 +125,7 @@ public class CrashActivity extends BaseActivity {
     private void sendAlert() {
         if (state != WAITING) return;
         cancelTimer();
+        ((CountdownRingView) findViewById(R.id.crashRing)).stop();
         state = SENT;
         FakeData.messagesFor(rideId).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.crash_chat_alert), System.currentTimeMillis(), false));
         countdownBox.setVisibility(View.GONE);

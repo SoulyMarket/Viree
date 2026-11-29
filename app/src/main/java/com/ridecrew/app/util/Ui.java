@@ -39,6 +39,35 @@ public final class Ui {
         }
     }
 
+    /** Icone du jeu d'icones RideCrew, a la taille demandee et teintee (les PNG sont blancs, donc teintables). */
+    public static android.graphics.drawable.Drawable icon(Context c, int drawableRes, int sizeDp, int tintColor) {
+        android.graphics.drawable.Drawable d = androidx.core.content.ContextCompat.getDrawable(c, drawableRes).mutate();
+        int px = dp(c, sizeDp);
+        d.setBounds(0, 0, px, px);
+        androidx.core.graphics.drawable.DrawableCompat.setTint(d, tintColor);
+        return d;
+    }
+
+    /**
+     * Place une icone devant le texte d'un bouton ou d'un titre. L'icone prend la couleur du texte et reste centree
+     * avec lui, meme quand le bouton occupe toute la largeur. A rappeler si le texte est change ensuite.
+     */
+    public static void iconText(android.widget.TextView tv, int drawableRes, int sizeDp) {
+        CharSequence text = tv.getText();
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(" ");
+        sb.setSpan(new com.ridecrew.app.view.CenterImageSpan(icon(tv.getContext(), drawableRes, sizeDp, tv.getCurrentTextColor())),
+                0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.append("  ").append(text);
+        tv.setText(sb);
+    }
+
+    /** Grande icone au-dessus du texte (etats vides). La couleur est donnee par une ressource couleur. */
+    public static void topIcon(android.widget.TextView tv, int drawableRes, int sizeDp, int colorRes) {
+        Context c = tv.getContext();
+        tv.setCompoundDrawables(null, icon(c, drawableRes, sizeDp, androidx.core.content.ContextCompat.getColor(c, colorRes)), null, null);
+        tv.setCompoundDrawablePadding(dp(c, 10));
+    }
+
     public static int dp(Context c, float dp) {
         return Math.round(dp * c.getResources().getDisplayMetrics().density);
     }

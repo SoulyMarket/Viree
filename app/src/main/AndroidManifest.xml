@@ -70,6 +70,7 @@
         <activity
             android:name=".activity.AlarmActivity"
             android:exported="false"
+            android:theme="@style/Theme.RideCrew.Modal"
             android:launchMode="singleTop"
             android:showWhenLocked="true"
             tools:targetApi="o_mr1"
@@ -77,6 +78,7 @@
         <activity
             android:name=".activity.CrashActivity"
             android:exported="false"
+            android:theme="@style/Theme.RideCrew.Modal"
             android:launchMode="singleTop"
             android:showWhenLocked="true"
             tools:targetApi="o_mr1"

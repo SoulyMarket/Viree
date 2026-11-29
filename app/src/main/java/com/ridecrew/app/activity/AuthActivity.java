@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.util.Extras;
+import com.ridecrew.app.util.Motion;
 import com.ridecrew.app.util.Prefs;
 
 import java.util.regex.Pattern;
@@ -71,10 +72,12 @@ public class AuthActivity extends BaseActivity {
         inputPassword = findViewById(R.id.inputPassword);
 
         signupMode = savedInstanceState != null && savedInstanceState.getBoolean(STATE_SIGNUP);
+        Motion.pop(findViewById(R.id.authLogo));
         applyMode();
 
         submit.setOnClickListener(v -> submit());
         switchMode.setOnClickListener(v -> {
+            Motion.layoutChange((android.view.ViewGroup) findViewById(R.id.authContent));
             signupMode = !signupMode;
             error.setVisibility(View.GONE);
             applyMode();

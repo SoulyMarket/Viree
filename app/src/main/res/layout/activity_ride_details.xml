@@ -102,6 +102,7 @@
 
             <com.ridecrew.app.view.NonScrollListView
                 android:id="@+id/membersList"
+                android:layoutAnimation="@anim/layout_list_stagger"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:divider="@color/transparent"

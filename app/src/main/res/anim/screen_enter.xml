@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : screen_enter.xml
+  Description  : Transition d'entree d'un ecran : glissement depuis la droite avec fondu, courbe douce.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/fast_out_slow_in">
+    <translate
+        android:duration="340"
+        android:fromXDelta="14%"
+        android:toXDelta="0%" />
+    <alpha
+        android:duration="260"
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+</set>

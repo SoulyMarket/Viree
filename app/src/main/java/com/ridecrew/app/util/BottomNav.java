@@ -1,7 +1,7 @@
 /*
  * Projet       : RideCrew
  * Fichier      : BottomNav.java
- * Description  : Barre de navigation du bas (Rides, Chats, Map, Profile) : surlignage de l'onglet actif et navigation par Intent.
+ * Description  : Barre de navigation du bas (Rides, Chats, Map, Profile) : onglet actif en pastille, rebond et navigation par Intent.
  * Responsable(s) :
  *   - Nom Prénom
  */
@@ -10,6 +10,7 @@ package com.ridecrew.app.util;
 import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -40,12 +41,17 @@ public final class BottomNav {
         int secondary = ContextCompat.getColor(activity, R.color.text_secondary);
         for (int i = 0; i < ITEM_IDS.length; i++) {
             View item = activity.findViewById(ITEM_IDS[i]);
-            TextView icon = activity.findViewById(ICON_IDS[i]);
+            ImageView icon = activity.findViewById(ICON_IDS[i]);
             TextView label = activity.findViewById(LABEL_IDS[i]);
             int color = i == selected ? accent : secondary;
-            icon.setTextColor(color);
+            icon.setColorFilter(color);
             label.setTextColor(color);
             item.setSelected(i == selected);
+            if (i == selected) {
+                icon.setBackgroundResource(R.drawable.bg_nav_pill);
+                Motion.pop(icon);          // l'onglet actif "pousse" a l'ouverture de l'ecran
+            }
+            Motion.pressable(item);        // effet d'appui sur chaque onglet
             final int index = i;
             item.setOnClickListener(v -> open(activity, selected, index));
         }
@@ -62,6 +68,7 @@ public final class BottomNav {
             from.startActivity(intent);
             if (!(from instanceof HomeActivity)) from.finish();
         }
-        from.overridePendingTransition(0, 0);
+        // Entre onglets : fondu enchaine (pas de glissement, ce ne sont pas des ecrans empiles).
+        from.overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
     }
 }

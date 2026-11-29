@@ -29,6 +29,7 @@ import com.ridecrew.app.model.HistoryEntry;
 import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Motion;
 import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.view.RideMapView;
 
@@ -106,13 +107,6 @@ public class LiveRideActivity extends BaseActivity {
         route = FakeData.route(0.12f, 0.4f * ride.id, 1.8f);
         map = findViewById(R.id.liveMap);
         map.setRoutes(Collections.singletonList(new RideMapView.Route(route, true)));
-        List<RideMapView.Rider> riders = new ArrayList<>();
-        riders.add(new RideMapView.Rider(getString(R.string.chat_you), 0f, 0f, true));
-        for (com.ridecrew.app.model.Member m : ride.members) {
-            if (!m.me && m.isIn()) riders.add(new RideMapView.Rider(m.name, 0f, 0f, false));
-        }
-        if (riders.size() == 1) riders.add(new RideMapView.Rider("Sara", 0f, 0f, false));
-        map.setRiders(riders);
 
         Button end = findViewById(R.id.btnEnd);
         end.setText(ride.iAmLeader() ? R.string.live_end : R.string.live_leave);
@@ -126,6 +120,11 @@ public class LiveRideActivity extends BaseActivity {
         findViewById(R.id.btnRecentre).setOnClickListener(v -> Ui.toast(this, R.string.live_recentred));
         findViewById(R.id.btnShowOnMap).setOnClickListener(v -> Ui.toast(this, R.string.live_showing_sara));
         setupSos();
+        Ui.iconText((TextView) findViewById(R.id.btnSos), R.drawable.ic_rc_warning, 28);
+        Motion.pulse(findViewById(R.id.btnSos), 1.03f, 1100);
+        Ui.iconText((TextView) findViewById(R.id.alertCrash), R.drawable.ic_rc_crash, 30);
+        Ui.iconText((TextView) findViewById(R.id.btnLiveChat), R.drawable.ic_rc_chat, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnShowOnMap), R.drawable.ic_rc_map, 20);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -172,19 +171,16 @@ public class LiveRideActivity extends BaseActivity {
         ((TextView) findViewById(R.id.bannerLabel)).setText(getString(R.string.live_next_turn, instructionMeters[idx]));
         ((TextView) findViewById(R.id.bannerInstruction)).setText(instructions[idx]);
 
-        map.setSelfProgress(progress);
+        // Positions cibles : l'utilisateur est a `progress`, les autres devant ou derriere (le dernier prend du retard).
+        // La carte fait glisser chaque point de sa position affichee jusqu'a la nouvelle, sans saut.
         List<RideMapView.Rider> riders = new ArrayList<>();
         int i = 0;
-        // Les autres motards sont places devant ou derriere ; le dernier prend du retard.
         float[] offsets = {0.06f, -0.04f, -0.16f};
         for (RideMapView.Rider r : currentRiders()) {
-            if (!r.self) {
-                float p = Math.max(0f, Math.min(1f, progress + offsets[Math.min(i, offsets.length - 1)]));
-                float[] pt = RideMapView.pointAt(route, p);
-                r.x = pt[0];
-                r.y = pt[1];
-                i++;
-            }
+            float p = r.self ? progress : Math.max(0f, Math.min(1f, progress + offsets[Math.min(i++, offsets.length - 1)]));
+            float[] pt = RideMapView.pointAt(route, p);
+            r.x = pt[0];
+            r.y = pt[1];
             riders.add(r);
         }
         map.setRiders(riders);

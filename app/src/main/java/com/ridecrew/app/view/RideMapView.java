@@ -1,32 +1,42 @@
 /*
  * Projet       : RideCrew
  * Fichier      : RideMapView.java
- * Description  : Vue personnalisee de carte : routes (7dp), point de l'utilisateur, coequipiers avec etiquette, epingle.
+ * Description  : Vue personnalisee de carte : routes qui se tracent, motards qui glissent, point de l'utilisateur pulsant, epingle.
  * Responsable(s) :
  *   - Nom Prénom
  */
 package com.ridecrew.app.view;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PathMeasure;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.ridecrew.app.R;
+import com.ridecrew.app.util.Motion;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Carte stylisee dessinee en code (fond #10090B, routes de 7dp). Les coordonnees sont normalisees entre 0 et 1.
+ * Mouvement : la route principale se trace progressivement quand elle change, les motards glissent d'une position a
+ * l'autre au lieu de sauter, et un anneau pulse autour du point de l'utilisateur.
  * Dans cette premiere etape elle affiche des donnees fictives ; une vraie carte (osmdroid) la remplacera plus tard.
  */
 public class RideMapView extends View {
@@ -61,22 +71,40 @@ public class RideMapView extends View {
         void onTap(float normX, float normY);
     }
 
+    private static final long MOVE_MS = 950;
+
     private final Paint bgPaint = new Paint();
     private final Paint roadPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dotFill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dotStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint selfRing = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint selfFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint pulsePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pinPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
+    private final Path segment = new Path();
     private final float density;
 
     private final List<Route> routes = new ArrayList<>();
     private final List<Rider> riders = new ArrayList<>();
+    private float[] dispX = new float[0];
+    private float[] dispY = new float[0];
+    private float[] fromX = new float[0];
+    private float[] fromY = new float[0];
+    private float[] toX = new float[0];
+    private float[] toY = new float[0];
     private float pinX = -1f;
     private float pinY = -1f;
     private OnMapTapListener tapListener;
+
+    private float reveal = 1f;
+    private int routeSignature;
+    private ValueAnimator revealAnim;
+    private ValueAnimator moveAnim;
+    private ValueAnimator pulseAnim;
+    private float pulse;
 
     public RideMapView(Context context) {
         this(context, null);
@@ -101,6 +129,10 @@ public class RideMapView extends View {
         selfRing.setColor(ContextCompat.getColor(context, R.color.primary));
         selfRing.setStyle(Paint.Style.STROKE);
         selfRing.setStrokeWidth(6f * density);
+        selfFill.setColor(ContextCompat.getColor(context, R.color.text_primary));
+        pulsePaint.setColor(ContextCompat.getColor(context, R.color.accent));
+        pulsePaint.setStyle(Paint.Style.STROKE);
+        pulsePaint.setStrokeWidth(2f * density);
         pinPaint.setColor(ContextCompat.getColor(context, R.color.accent));
         textPaint.setColor(ContextCompat.getColor(context, R.color.text_primary));
         textPaint.setTextSize(13f * getResources().getDisplayMetrics().scaledDensity);
@@ -109,16 +141,26 @@ public class RideMapView extends View {
         setContentDescription(context.getString(R.string.map_description));
     }
 
+    // ------------------------------------------------------------------ donnees
+    /** Definit les routes. Si la route principale change, elle se retrace de zero a un. */
     public void setRoutes(List<Route> value) {
         routes.clear();
         if (value != null) routes.addAll(value);
+        Route main = primaryRoute();
+        int signature = main == null ? 0 : Arrays.hashCode(main.xy);
+        if (signature != routeSignature) {
+            routeSignature = signature;
+            startReveal();
+        }
         invalidate();
     }
 
+    /** Definit les motards. Ceux deja presents glissent depuis leur position affichee jusqu'a la nouvelle. */
     public void setRiders(List<Rider> value) {
+        Map<String, float[]> previous = currentPositions();
         riders.clear();
         if (value != null) riders.addAll(value);
-        invalidate();
+        applyTargets(previous);
     }
 
     public void setPin(float x, float y) {
@@ -136,19 +178,127 @@ public class RideMapView extends View {
         Route main = primaryRoute();
         if (main == null) return;
         float[] p = pointAt(main.xy, fraction);
+        Map<String, float[]> previous = currentPositions();
         for (Rider r : riders) {
             if (r.self) {
                 r.x = p[0];
                 r.y = p[1];
             }
         }
-        invalidate();
+        applyTargets(previous);
     }
 
     @Nullable
     private Route primaryRoute() {
         for (Route r : routes) if (r.primary) return r;
         return routes.isEmpty() ? null : routes.get(0);
+    }
+
+    private Map<String, float[]> currentPositions() {
+        Map<String, float[]> map = new HashMap<>();
+        for (int i = 0; i < riders.size() && i < dispX.length; i++) {
+            map.put(riders.get(i).label, new float[]{dispX[i], dispY[i]});
+        }
+        return map;
+    }
+
+    private void applyTargets(Map<String, float[]> previous) {
+        int n = riders.size();
+        dispX = new float[n];
+        dispY = new float[n];
+        fromX = new float[n];
+        fromY = new float[n];
+        toX = new float[n];
+        toY = new float[n];
+        boolean animate = Motion.enabled();
+        for (int i = 0; i < n; i++) {
+            Rider r = riders.get(i);
+            float[] p = animate ? previous.get(r.label) : null;
+            fromX[i] = p != null ? p[0] : r.x;
+            fromY[i] = p != null ? p[1] : r.y;
+            toX[i] = r.x;
+            toY[i] = r.y;
+            dispX[i] = fromX[i];
+            dispY[i] = fromY[i];
+        }
+        if (moveAnim != null) moveAnim.cancel();
+        if (animate && n > 0) {
+            moveAnim = ValueAnimator.ofFloat(0f, 1f);
+            moveAnim.setDuration(MOVE_MS);
+            moveAnim.setInterpolator(new LinearInterpolator());   // continu : le pas suivant arrive juste apres
+            moveAnim.addUpdateListener(a -> {
+                float t = (float) a.getAnimatedValue();
+                for (int i = 0; i < dispX.length; i++) {
+                    dispX[i] = fromX[i] + (toX[i] - fromX[i]) * t;
+                    dispY[i] = fromY[i] + (toY[i] - fromY[i]) * t;
+                }
+                invalidate();
+            });
+            moveAnim.start();
+        } else {
+            for (int i = 0; i < n; i++) {
+                dispX[i] = toX[i];
+                dispY[i] = toY[i];
+            }
+        }
+        updatePulse();
+        invalidate();
+    }
+
+    private void startReveal() {
+        if (revealAnim != null) revealAnim.cancel();
+        if (!Motion.enabled()) {
+            reveal = 1f;
+            return;
+        }
+        reveal = 0f;
+        revealAnim = ValueAnimator.ofFloat(0f, 1f);
+        revealAnim.setDuration(900);
+        revealAnim.setInterpolator(new DecelerateInterpolator(1.4f));
+        revealAnim.addUpdateListener(a -> {
+            reveal = (float) a.getAnimatedValue();
+            invalidate();
+        });
+        revealAnim.start();
+    }
+
+    /** L'anneau pulsant n'existe que s'il y a un point "Moi" a l'ecran. */
+    private void updatePulse() {
+        boolean hasSelf = false;
+        for (Rider r : riders) hasSelf |= r.self;
+        if (hasSelf && Motion.enabled() && isAttachedToWindow()) {
+            if (pulseAnim == null) {
+                pulseAnim = ValueAnimator.ofFloat(0f, 1f);
+                pulseAnim.setDuration(1800);
+                pulseAnim.setRepeatCount(ValueAnimator.INFINITE);
+                pulseAnim.setInterpolator(new LinearInterpolator());
+                pulseAnim.addUpdateListener(a -> {
+                    pulse = (float) a.getAnimatedValue();
+                    invalidate();
+                });
+                pulseAnim.start();
+            }
+        } else if (pulseAnim != null) {
+            pulseAnim.cancel();
+            pulseAnim = null;
+        }
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updatePulse();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (pulseAnim != null) {
+            pulseAnim.cancel();
+            pulseAnim = null;
+        }
+        if (moveAnim != null) moveAnim.cancel();
+        if (revealAnim != null) revealAnim.cancel();
+        super.onDetachedFromWindow();
     }
 
     /** Point situe a la fraction f de la longueur totale de la polyligne. */
@@ -178,6 +328,7 @@ public class RideMapView extends View {
         return (float) Math.sqrt(dx * dx + dy * dy);
     }
 
+    // ------------------------------------------------------------------ dessin
     @Override
     protected void onDraw(Canvas canvas) {
         float w = getWidth();
@@ -190,7 +341,7 @@ public class RideMapView extends View {
         drawRoad(canvas, w, h, 1.03f, 0.68f, 0.7f, 0.6f, 0.59f, 0.34f, 0.65f, 0.16f);
         drawRoad(canvas, w, h, 0.23f, 0.68f, 0.7f, 0.6f);
 
-        // Routes : les alternatives en gris, la principale en #963849.
+        // Routes : les alternatives en gris (elles apparaissent en fondu), la principale en #963849 (elle se trace).
         for (Route r : routes) if (!r.primary) drawRoute(canvas, r, w, h);
         for (Route r : routes) if (r.primary) drawRoute(canvas, r, w, h);
 
@@ -202,8 +353,8 @@ public class RideMapView extends View {
         }
 
         // Motards : d'abord les autres, puis l'utilisateur au-dessus.
-        for (Rider r : riders) if (!r.self) drawRider(canvas, r, w, h);
-        for (Rider r : riders) if (r.self) drawRider(canvas, r, w, h);
+        for (int i = 0; i < riders.size() && i < dispX.length; i++) if (!riders.get(i).self) drawRider(canvas, i, w, h);
+        for (int i = 0; i < riders.size() && i < dispX.length; i++) if (riders.get(i).self) drawRider(canvas, i, w, h);
     }
 
     private void drawRoad(Canvas canvas, float w, float h, float... pts) {
@@ -225,31 +376,34 @@ public class RideMapView extends View {
             if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
         }
         routePaint.setColor(ContextCompat.getColor(getContext(), r.primary ? R.color.route_line : R.color.route_alt));
-        canvas.drawPath(path, routePaint);
+        if (r.primary && reveal < 1f) {
+            PathMeasure measure = new PathMeasure(path, false);
+            segment.reset();
+            measure.getSegment(0f, measure.getLength() * reveal, segment, true);
+            canvas.drawPath(segment, routePaint);
+        } else {
+            if (!r.primary) routePaint.setAlpha((int) (255 * reveal));
+            canvas.drawPath(path, routePaint);
+        }
     }
 
-    private void drawRider(Canvas canvas, Rider r, float w, float h) {
-        float cx = r.x * w;
-        float cy = r.y * h;
+    private void drawRider(Canvas canvas, int i, float w, float h) {
+        Rider r = riders.get(i);
+        float cx = dispX[i] * w;
+        float cy = dispY[i] * h;
         if (r.self) {
-            // Point blanc entoure d'un anneau bordeaux.
-            canvas.drawCircle(cx, cy, 8f * density, whiteFill());
+            // Anneau qui s'elargit et s'efface, puis point blanc entoure d'un anneau bordeaux.
+            if (pulseAnim != null) {
+                pulsePaint.setAlpha((int) (140 * (1f - pulse)));
+                canvas.drawCircle(cx, cy, (13f + 16f * pulse) * density, pulsePaint);
+            }
+            canvas.drawCircle(cx, cy, 8f * density, selfFill);
             canvas.drawCircle(cx, cy, 11f * density, selfRing);
         } else {
             canvas.drawCircle(cx, cy, 13f * density, dotFill);
             canvas.drawCircle(cx, cy, 13f * density, dotStroke);
         }
         canvas.drawText(r.label, cx + 18f * density, cy + 5f * density, textPaint);
-    }
-
-    private Paint whiteFillPaint;
-
-    private Paint whiteFill() {
-        if (whiteFillPaint == null) {
-            whiteFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            whiteFillPaint.setColor(ContextCompat.getColor(getContext(), R.color.text_primary));
-        }
-        return whiteFillPaint;
     }
 
     @Override

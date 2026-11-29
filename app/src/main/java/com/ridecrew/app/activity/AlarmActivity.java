@@ -29,6 +29,7 @@ import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.AlertSound;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Motion;
 import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.view.GradientBackground;
 import com.ridecrew.app.view.SlideToConfirmView;
@@ -93,6 +94,8 @@ public class AlarmActivity extends BaseActivity {
                 .setNegativeButton(R.string.action_cancel, null)
                 .show());
 
+        Motion.wiggle(findViewById(R.id.alarmIcon));
+        Motion.pulse(findViewById(R.id.alarmClock), 1.04f, 1100);
         sound = new AlertSound(this);
         sound.start(false);
         handler.postDelayed(timeout, TIMEOUT_MS);

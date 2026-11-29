@@ -62,6 +62,8 @@ public class SlideToConfirmView extends View {
     private float borderWidth;
     private boolean enabledSlide = true;
     private ValueAnimator backAnimator;
+    private float thumbScale = 1f;
+    private ValueAnimator scaleAnimator;
     private OnConfirmedListener listener;
 
     public SlideToConfirmView(Context context) {
@@ -174,8 +176,8 @@ public class SlideToConfirmView extends View {
         // Pouce : anneau de 6dp (#521019) puis disque blanc de 56dp.
         float cx = r + offset;
         float cy = h / 2f;
-        canvas.drawCircle(cx, cy, thumbRadius + ring, ringPaint);
-        canvas.drawCircle(cx, cy, thumbRadius, thumbPaint);
+        canvas.drawCircle(cx, cy, (thumbRadius + ring) * thumbScale, ringPaint);
+        canvas.drawCircle(cx, cy, thumbRadius * thumbScale, thumbPaint);
 
         // Chevron >
         float s = thumbRadius * 0.28f;
@@ -191,6 +193,7 @@ public class SlideToConfirmView extends View {
                 float thumbCx = trackHeight / 2f + offset;
                 if (Math.abs(event.getX() - thumbCx) <= thumbRadius + ring + 8f * getResources().getDisplayMetrics().density) {
                     dragging = true;
+                    animateThumb(1.1f);
                     downX = event.getX();
                     downOffset = offset;
                     if (backAnimator != null) backAnimator.cancel();
@@ -209,6 +212,7 @@ public class SlideToConfirmView extends View {
             case MotionEvent.ACTION_CANCEL:
                 if (dragging) {
                     dragging = false;
+                    animateThumb(1f);
                     getParent().requestDisallowInterceptTouchEvent(false);
                     if (event.getActionMasked() == MotionEvent.ACTION_UP && progress() >= CONFIRM_THRESHOLD) {
                         confirm();
@@ -221,6 +225,19 @@ public class SlideToConfirmView extends View {
             default:
                 return super.onTouchEvent(event);
         }
+    }
+
+    /** Le pouce grossit un peu quand on l'attrape et se rassoit quand on le relache. */
+    private void animateThumb(float target) {
+        if (scaleAnimator != null) scaleAnimator.cancel();
+        scaleAnimator = ValueAnimator.ofFloat(thumbScale, target);
+        scaleAnimator.setDuration(160);
+        scaleAnimator.setInterpolator(new DecelerateInterpolator());
+        scaleAnimator.addUpdateListener(a -> {
+            thumbScale = (float) a.getAnimatedValue();
+            invalidate();
+        });
+        scaleAnimator.start();
     }
 
     private void confirm() {

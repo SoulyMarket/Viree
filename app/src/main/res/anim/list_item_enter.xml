@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : list_item_enter.xml
+  Description  : Entree d'une ligne de liste : monte de 18% de sa hauteur en s'affichant, avec un petit rebond.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+    <translate
+        android:duration="420"
+        android:fromYDelta="18%"
+        android:interpolator="@android:interpolator/overshoot"
+        android:toYDelta="0%" />
+    <alpha
+        android:duration="280"
+        android:fromAlpha="0.0"
+        android:interpolator="@android:interpolator/decelerate_quad"
+        android:toAlpha="1.0" />
+</set>

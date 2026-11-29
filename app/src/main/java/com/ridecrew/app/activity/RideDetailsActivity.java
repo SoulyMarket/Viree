@@ -81,7 +81,7 @@ public class RideDetailsActivity extends BaseActivity {
         ToggleButton late = findViewById(R.id.toggleLate);
         late.setChecked(ride.lateJoinAllowed);
         late.setEnabled(leader);
-        late.setOnCheckedChangeListener((b, checked) -> ride.lateJoinAllowed = checked);
+        late.setOnCheckedChangeListener((b, checked) -> { ride.lateJoinAllowed = checked; com.ridecrew.app.util.Motion.pop(b); });
         findViewById(R.id.lateHint).setVisibility(leader ? View.VISIBLE : View.GONE);
 
         findViewById(R.id.btnDetailsChat).setOnClickListener(v -> openChat());
@@ -97,6 +97,10 @@ public class RideDetailsActivity extends BaseActivity {
             startActivity(intent);
         });
         findViewById(R.id.btnStart).setOnClickListener(v -> startRide());
+        Ui.iconText((TextView) findViewById(R.id.btnDetailsChat), R.drawable.ic_rc_chat, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnReschedule), R.drawable.ic_rc_alarm, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnPreCheck), R.drawable.ic_rc_shield, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnStart), R.drawable.ic_rc_speed, 24);
         bind();
     }
 

@@ -36,6 +36,7 @@ import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Motion;
 import com.ridecrew.app.util.Prefs;
 import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.view.NonScrollListView;
@@ -171,6 +172,8 @@ public class PlanRideActivity extends BaseActivity {
             routeLauncher.launch(intent);
         });
         findViewById(R.id.btnCreate).setOnClickListener(v -> createRide());
+        Ui.iconText((TextView) findViewById(R.id.btnCreate), R.drawable.ic_rc_add_ride, 24);
+        Ui.iconText((TextView) findViewById(R.id.btnPreview), R.drawable.ic_rc_route, 22);
     }
 
     private void buildModeTiles() {
@@ -190,6 +193,7 @@ public class PlanRideActivity extends BaseActivity {
             final String m = MODES[i];
             tile.setOnClickListener(v -> {
                 mode = m;
+                Motion.pop(v);
                 routeName = "";
                 routeKm = 0;
                 updateTiles();

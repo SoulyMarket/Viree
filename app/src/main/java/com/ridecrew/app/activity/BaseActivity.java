@@ -24,6 +24,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.util.BottomNav;
+import com.ridecrew.app.util.Motion;
 import com.ridecrew.app.view.GradientBackground;
 
 /**
@@ -86,6 +87,14 @@ public abstract class BaseActivity extends AppCompatActivity {
         applyInsets(findViewById(R.id.root), bottomNav);
 
         onReady(savedInstanceState);
+
+        // Mouvement commun a tous les ecrans : effet d'appui sur les boutons et entree en cascade du contenu.
+        View root = findViewById(R.id.root);
+        Motion.pressAll(root);
+        if (savedInstanceState == null) {      // pas de rejeu apres une rotation d'ecran
+            Motion.enterScreen(root);
+            if (toolbar != null) Motion.enter(toolbar, 0);
+        }
     }
 
     /**

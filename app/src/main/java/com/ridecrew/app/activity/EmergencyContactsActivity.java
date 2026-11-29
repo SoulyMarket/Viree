@@ -100,10 +100,12 @@ public class EmergencyContactsActivity extends BaseActivity {
             }
         });
         findViewById(R.id.btnTestAlert).setOnClickListener(v -> showTestAlert());
+        Ui.iconText((android.widget.TextView) findViewById(R.id.btnTestAlert), R.drawable.ic_rc_bell, 22);
+        Ui.topIcon((android.widget.TextView) findViewById(R.id.contactsEmpty), R.drawable.ic_rc_shield, 56, R.color.text_secondary);
 
         ToggleButton sms = findViewById(R.id.toggleSms);
         sms.setChecked(Prefs.get(this, Prefs.SMS_FALLBACK, true));
-        sms.setOnCheckedChangeListener((b, checked) -> Prefs.set(this, Prefs.SMS_FALLBACK, checked));
+        sms.setOnCheckedChangeListener((b, checked) -> { Prefs.set(this, Prefs.SMS_FALLBACK, checked); com.ridecrew.app.util.Motion.pop(b); });
 
         EditText blood = findViewById(R.id.inputBlood);
         EditText notes = findViewById(R.id.inputNotes);

@@ -28,12 +28,14 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
+        <ImageView
             android:id="@+id/navRidesIcon"
-            style="@style/Text.Symbol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/icon_rides" />
+            android:layout_width="48dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rc_speed" />
 
         <TextView
             android:id="@+id/navRidesLabel"
@@ -54,12 +56,14 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
+        <ImageView
             android:id="@+id/navChatsIcon"
-            style="@style/Text.Symbol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/icon_chats" />
+            android:layout_width="48dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rc_chat" />
 
         <TextView
             android:id="@+id/navChatsLabel"
@@ -80,12 +84,14 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
+        <ImageView
             android:id="@+id/navMapIcon"
-            style="@style/Text.Symbol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/icon_map" />
+            android:layout_width="48dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rc_map" />
 
         <TextView
             android:id="@+id/navMapLabel"
@@ -106,12 +112,14 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
+        <ImageView
             android:id="@+id/navProfileIcon"
-            style="@style/Text.Symbol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/icon_profile" />
+            android:layout_width="48dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rc_person" />
 
         <TextView
             android:id="@+id/navProfileLabel"

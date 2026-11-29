@@ -75,11 +75,13 @@ public class PreRideCheckActivity extends BaseActivity {
         crashStatus.setText(crash.isChecked() ? R.string.pre_crash_on : R.string.pre_crash_off);
         crash.setOnCheckedChangeListener((b, checked) -> {
             Prefs.set(this, Prefs.CRASH_DETECTION, checked);
+            com.ridecrew.app.util.Motion.pop(b);
             crashStatus.setText(checked ? R.string.pre_crash_on : R.string.pre_crash_off);
         });
 
         Button start = findViewById(R.id.btnStartJoin);
         start.setText(ride.iAmLeader() ? R.string.pre_start : R.string.pre_join);
+        com.ridecrew.app.util.Ui.iconText(start, R.drawable.ic_rc_speed, 24);
         start.setOnClickListener(v -> {
             if (helmet.isChecked() && jacket.isChecked() && bike.isChecked()) {
                 go();
@@ -111,6 +113,7 @@ public class PreRideCheckActivity extends BaseActivity {
         if (rain > 50 || wind > 40) {
             warning.setVisibility(android.view.View.VISIBLE);
             warning.setText(rain > 50 ? R.string.pre_warn_rain : R.string.pre_warn_wind);
+            com.ridecrew.app.util.Ui.iconText(warning, R.drawable.ic_rc_warning, 20);
         } else {
             warning.setVisibility(android.view.View.GONE);
         }

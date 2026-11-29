@@ -63,6 +63,10 @@ public class SettingsActivity extends BaseActivity {
         FakeData.init();
         setTitle(R.string.settings_title);
 
+        Ui.iconText((TextView) findViewById(R.id.titlePrivacy), R.drawable.ic_rc_shield, 22);
+        Ui.iconText((TextView) findViewById(R.id.titleOffline), R.drawable.ic_rc_map, 22);
+        Ui.iconText((TextView) findViewById(R.id.titleSafety), R.drawable.ic_rc_crash, 24);
+        Ui.iconText((TextView) findViewById(R.id.titleDebug), R.drawable.ic_rc_settings, 22);
         ViewGroup privacy = findViewById(R.id.privacyContainer);
         boolean rideActive = FakeData.activeRideId != -1;
         ToggleButton share = addToggle(privacy, R.string.settings_share, rideActive ? R.string.settings_share_hint_active : R.string.settings_share_hint, Prefs.SHARE_LOCATION, true);
@@ -114,7 +118,7 @@ public class SettingsActivity extends BaseActivity {
         ToggleButton toggle = row.findViewById(R.id.settingToggle);
         toggle.setContentDescription(getString(title));
         toggle.setChecked(Prefs.get(this, key, def));
-        toggle.setOnCheckedChangeListener((b, checked) -> Prefs.set(this, key, checked));
+        toggle.setOnCheckedChangeListener((b, checked) -> { Prefs.set(this, key, checked); com.ridecrew.app.util.Motion.pop(b); });
         parent.addView(row);
         return toggle;
     }

@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.dynamicanimation)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

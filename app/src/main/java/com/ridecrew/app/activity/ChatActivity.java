@@ -100,6 +100,7 @@ public class ChatActivity extends BaseActivity {
         messages.add(m);
         adapter.notifyDataSetChanged();   // actualise l'affichage apres la modification des donnees
         list.setSelection(messages.size() - 1);
+        list.post(() -> { int n = list.getChildCount(); if (n > 0) com.ridecrew.app.util.Motion.popIn(list.getChildAt(n - 1)); });
     }
 
     // ---------------------------------------------------------------- Cycle de vie

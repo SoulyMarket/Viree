@@ -19,11 +19,13 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
+        <ImageView
             android:id="@+id/permIcon"
-            style="@style/Text.Symbol"
-            android:layout_width="32dp"
-            android:layout_height="32dp" />
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_circle_accent"
+            android:importantForAccessibility="no"
+            android:padding="8dp" />
 
         <LinearLayout
             android:layout_width="0dp"

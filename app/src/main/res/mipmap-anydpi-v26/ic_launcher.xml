@@ -2,11 +2,12 @@
 <!--
   Projet       : RideCrew
   Fichier      : ic_launcher.xml
-  Description  : Icone adaptative du lanceur : fond bordeaux, moto rose poudre.
+  Description  : Icone adaptative du lanceur : motard et route sur fond bordeaux (icone fournie par le groupe), avec calque monochrome pour les icones thematiques.
   Responsable(s) :
     - Nom Prénom
 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/primary_pressed" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <foreground android:drawable="@drawable/ic_launcher_art" />
+    <monochrome android:drawable="@drawable/ic_launcher_art" />
 </adaptive-icon>

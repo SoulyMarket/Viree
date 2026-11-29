@@ -11,10 +11,6 @@
     <string name="brand_caption" translatable="false">RIDECREW</string>
 
     <!-- Noms d'icones Material Symbols (ligatures) -->
-    <string name="icon_rides" translatable="false">two_wheeler</string>
-    <string name="icon_chats" translatable="false">chat_bubble</string>
-    <string name="icon_map" translatable="false">map</string>
-    <string name="icon_profile" translatable="false">person</string>
 
     <!-- Navigation -->
     <string name="nav_rides">Sorties</string>
@@ -158,7 +154,7 @@
     <string name="home_invited_by">%1$s vous a invité · %2$s</string>
     <string name="home_upcoming_format">%1$s · %2$s</string>
     <string name="home_empty">Aucune sortie pour l’instant. Planifiez une sortie et invitez vos amis, ou attendez une invitation.</string>
-    <string name="home_plan">+ Planifier une nouvelle sortie</string>
+    <string name="home_plan">Planifier une nouvelle sortie</string>
     <string name="home_menu_plan">Planifier une sortie</string>
     <string name="home_menu_refresh">Actualiser</string>
     <string name="home_refreshed">Sorties actualisées.</string>
@@ -458,12 +454,6 @@
     <string name="permissions_allow_all">Tout autoriser, une par une</string>
     <string name="permissions_finish">Terminer</string>
     <string name="permissions_done">Terminé</string>
-    <string name="icon_perm_location" translatable="false">my_location</string>
-    <string name="icon_perm_notifications" translatable="false">notifications</string>
-    <string name="icon_perm_sms" translatable="false">sms</string>
-    <string name="icon_perm_alarm" translatable="false">alarm</string>
-    <string name="icon_perm_fullscreen" translatable="false">fullscreen</string>
-    <string name="icon_perm_battery" translatable="false">battery_saver</string>
     <string name="perm_location">Localisation</string>
     <string name="perm_location_why">Vous place sur la carte du groupe pendant une sortie et envoie votre position avec une alerte de chute.</string>
     <string name="perm_notifications">Notifications</string>

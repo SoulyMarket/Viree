@@ -75,6 +75,7 @@ public class RoutePreviewActivity extends BaseActivity {
             adapter.setSelected(position);
             refreshMap();
         });
+        com.ridecrew.app.util.Ui.iconText((TextView) findViewById(R.id.btnUseRoute), R.drawable.ic_rc_check, 22);
         findViewById(R.id.btnUseRoute).setOnClickListener(v -> {
             RouteOption r = options.get(selected);
             Intent result = new Intent();
@@ -102,6 +103,7 @@ public class RoutePreviewActivity extends BaseActivity {
         if (r.distanceKm > limit) {
             fuelWarning.setVisibility(View.VISIBLE);
             fuelWarning.setText(getString(R.string.routes_fuel_warning, Fmt.km(r.distanceKm), FakeData.fuelRangeKm));
+            com.ridecrew.app.util.Ui.iconText(fuelWarning, R.drawable.ic_rc_warning, 22);
         } else {
             fuelWarning.setVisibility(View.GONE);
         }

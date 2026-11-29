@@ -102,22 +102,22 @@ public class PermissionsActivity extends BaseActivity {
         settingsLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), r -> continueWalk());
 
         final Context c = this;
-        items.add(new Item(R.string.icon_perm_location, R.string.perm_location, R.string.perm_location_why,
+        items.add(new Item(R.drawable.ic_rc_map, R.string.perm_location, R.string.perm_location_why,
                 () -> granted(Manifest.permission.ACCESS_FINE_LOCATION),
                 () -> runtimeLauncher.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION})));
-        items.add(new Item(R.string.icon_perm_notifications, R.string.perm_notifications, R.string.perm_notifications_why,
+        items.add(new Item(R.drawable.ic_rc_bell, R.string.perm_notifications, R.string.perm_notifications_why,
                 () -> Build.VERSION.SDK_INT < 33 || granted(Manifest.permission.POST_NOTIFICATIONS),
                 () -> runtimeLauncher.launch(new String[]{Manifest.permission.POST_NOTIFICATIONS})));
-        items.add(new Item(R.string.icon_perm_sms, R.string.perm_sms, R.string.perm_sms_why,
+        items.add(new Item(R.drawable.ic_rc_chat, R.string.perm_sms, R.string.perm_sms_why,
                 () -> granted(Manifest.permission.SEND_SMS),
                 () -> runtimeLauncher.launch(new String[]{Manifest.permission.SEND_SMS})));
-        items.add(new Item(R.string.icon_perm_alarm, R.string.perm_alarms, R.string.perm_alarms_why,
+        items.add(new Item(R.drawable.ic_rc_alarm, R.string.perm_alarms, R.string.perm_alarms_why,
                 () -> Build.VERSION.SDK_INT < 31 || ((AlarmManager) getSystemService(ALARM_SERVICE)).canScheduleExactAlarms(),
                 () -> openSettings(Build.VERSION.SDK_INT >= 31 ? Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM : Settings.ACTION_APPLICATION_DETAILS_SETTINGS)));
-        items.add(new Item(R.string.icon_perm_fullscreen, R.string.perm_fullscreen, R.string.perm_fullscreen_why,
+        items.add(new Item(R.drawable.ic_rc_warning, R.string.perm_fullscreen, R.string.perm_fullscreen_why,
                 () -> Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent(),
                 () -> openSettings(Build.VERSION.SDK_INT >= 34 ? Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT : Settings.ACTION_APPLICATION_DETAILS_SETTINGS)));
-        items.add(new Item(R.string.icon_perm_battery, R.string.perm_battery, R.string.perm_battery_why,
+        items.add(new Item(R.drawable.ic_rc_settings, R.string.perm_battery, R.string.perm_battery_why,
                 () -> ((PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()),
                 () -> openSettings(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)));
 
@@ -128,7 +128,9 @@ public class PermissionsActivity extends BaseActivity {
                 View row = convertView != null ? convertView : LayoutInflater.from(c).inflate(R.layout.item_permission, parent, false);
                 final Item item = items.get(position);
                 boolean ok = item.check.granted();
-                ((TextView) row.findViewById(R.id.permIcon)).setText(item.icon);
+                android.widget.ImageView permIcon = row.findViewById(R.id.permIcon);
+                permIcon.setImageResource(item.icon);
+                permIcon.setColorFilter(ContextCompat.getColor(c, ok ? R.color.accent : R.color.text_secondary));
                 ((TextView) row.findViewById(R.id.permTitle)).setText(item.title);
                 ((TextView) row.findViewById(R.id.permWhy)).setText(item.why);
                 TextView status = row.findViewById(R.id.permStatus);

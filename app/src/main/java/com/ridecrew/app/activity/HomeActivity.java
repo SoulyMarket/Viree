@@ -76,6 +76,8 @@ public class HomeActivity extends BaseActivity {
             if (next != null) openRide(next);
         });
         findViewById(R.id.btnPlan).setOnClickListener(v -> startActivity(new Intent(this, PlanRideActivity.class)));
+        Ui.iconText((TextView) findViewById(R.id.btnPlan), R.drawable.ic_rc_add_ride, 24);
+        Ui.topIcon((TextView) findViewById(R.id.homeEmpty), R.drawable.ic_rc_speed, 56, R.color.text_secondary);
     }
 
     @Override

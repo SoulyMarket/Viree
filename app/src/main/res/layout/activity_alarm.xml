@@ -12,9 +12,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:paddingLeft="24dp"
-    android:paddingTop="48dp"
+    android:paddingTop="36dp"
     android:paddingRight="24dp"
     android:paddingBottom="28dp">
+
+    <ImageView
+        android:id="@+id/alarmIcon"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_rc_alarm"
+        app:tint="@color/accent_pressed"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/alarmLabel"
@@ -23,10 +34,11 @@
         android:layout_height="wrap_content"
         android:text="@string/alarm_label"
         android:textColor="@color/accent_pressed"
+        android:layout_marginTop="8dp"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/alarmIcon" />
 
     <TextView
         android:id="@+id/alarmClock"

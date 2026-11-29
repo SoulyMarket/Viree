@@ -51,6 +51,7 @@ public class MapActivity extends BaseActivity {
         TextView title = findViewById(R.id.mapTitle);
         TextView subtitle = findViewById(R.id.mapSubtitle);
         View open = findViewById(R.id.btnMapOpen);
+        com.ridecrew.app.util.Ui.iconText((TextView) open, R.drawable.ic_rc_route, 22);
 
         List<RideMapView.Route> routes = new ArrayList<>();
         List<RideMapView.Rider> riders = new ArrayList<>();

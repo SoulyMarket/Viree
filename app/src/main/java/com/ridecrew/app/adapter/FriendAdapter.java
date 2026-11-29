@@ -87,6 +87,7 @@ public class FriendAdapter extends ArrayAdapter<Friend> {
                 break;
         }
         primary.setOnClickListener(v -> listener.onPrimary(f));
+        com.ridecrew.app.util.Motion.pressable(primary);
         more.setOnClickListener(v -> listener.onMore(v, f));
         return row;
     }

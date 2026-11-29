@@ -106,6 +106,8 @@ public class FriendsActivity extends BaseActivity {
         });
         findViewById(R.id.btnSearch).setOnClickListener(v -> search());
         findViewById(R.id.btnPlanWithFriends).setOnClickListener(v -> startActivity(new Intent(this, PlanRideActivity.class)));
+        Ui.iconText((android.widget.TextView) findViewById(R.id.btnPlanWithFriends), R.drawable.ic_rc_add_ride, 24);
+        Ui.topIcon((android.widget.TextView) findViewById(R.id.friendsEmpty), R.drawable.ic_rc_group, 56, R.color.text_secondary);
         refresh();
     }
 

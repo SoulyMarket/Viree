@@ -28,6 +28,7 @@
             android:paddingBottom="16dp">
 
             <TextView
+                android:id="@+id/titlePrivacy"
                 style="@style/Text.Section17"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -65,6 +66,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/titleOffline"
                 style="@style/Text.Section17"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -100,6 +102,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/titleSafety"
                 style="@style/Text.Section17"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -148,6 +151,7 @@
                 android:visibility="gone">
 
                 <TextView
+                    android:id="@+id/titleDebug"
                     style="@style/Text.Section17"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

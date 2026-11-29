@@ -14,9 +14,17 @@
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:paddingLeft="24dp"
-    android:paddingTop="40dp"
+    android:paddingTop="32dp"
     android:paddingRight="24dp"
     android:paddingBottom="28dp">
+
+    <ImageView
+        android:id="@+id/crashIcon"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_rc_crash"
+        app:tint="@color/on_primary" />
 
     <TextView
         android:id="@+id/crashTitle"
@@ -32,7 +40,7 @@
         style="@style/Text.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:gravity="center"
         android:textColor="@color/accent_pressed" />
 
@@ -40,8 +48,12 @@
         android:id="@+id/countdownBox"
         android:layout_width="200dp"
         android:layout_height="200dp"
-        android:layout_marginTop="28dp"
-        android:background="@drawable/bg_countdown_ring">
+        android:layout_marginTop="20dp">
+
+        <com.ridecrew.app.view.CountdownRingView
+            android:id="@+id/crashRing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <LinearLayout
             android:layout_width="match_parent"

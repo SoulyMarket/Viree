@@ -59,6 +59,7 @@ public class HistoryActivity extends BaseActivity {
 
         bindTotals();
         findViewById(R.id.historyEmpty).setVisibility(FakeData.history.isEmpty() ? View.VISIBLE : View.GONE);
+        Ui.iconText((TextView) findViewById(R.id.btnSaveRating), R.drawable.ic_rc_check, 20);
 
         final RadioGroup surface = findViewById(R.id.radioSurface);
         final RadioGroup traffic = findViewById(R.id.radioTraffic);
@@ -105,10 +106,10 @@ public class HistoryActivity extends BaseActivity {
             minutes += h.durationMin;
             longest = Math.max(longest, h.distanceKm);
         }
-        ((TextView) findViewById(R.id.totalRides)).setText(String.valueOf(FakeData.history.size()));
-        ((TextView) findViewById(R.id.totalKm)).setText(String.format(Locale.FRANCE, "%.0f", km));
-        ((TextView) findViewById(R.id.totalHours)).setText(String.format(Locale.FRANCE, "%.1f", minutes / 60.0));
-        ((TextView) findViewById(R.id.totalLongest)).setText(String.format(Locale.FRANCE, "%.0f", longest));
+        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalRides), FakeData.history.size(), 0);
+        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalKm), (float) km, 0);
+        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalHours), (float) (minutes / 60.0), 1);
+        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalLongest), (float) longest, 0);
     }
 
     /** Les notes sont stockees sans langue ("good", "bad", "quiet", "busy") et traduites a l'affichage. */

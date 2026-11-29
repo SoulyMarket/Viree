@@ -77,6 +77,12 @@ public class ProfileActivity extends BaseActivity {
         findViewById(R.id.btnSettings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.btnPermissions).setOnClickListener(v -> startActivity(new Intent(this, PermissionsActivity.class)));
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
+        Ui.iconText((TextView) findViewById(R.id.btnContacts), R.drawable.ic_rc_shield, 18);
+        Ui.iconText((TextView) findViewById(R.id.btnFriends), R.drawable.ic_rc_group, 18);
+        Ui.iconText((TextView) findViewById(R.id.btnHistory), R.drawable.ic_rc_speed, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnSettings), R.drawable.ic_rc_settings, 18);
+        Ui.iconText((TextView) findViewById(R.id.btnPermissions), R.drawable.ic_rc_check, 18);
+        Ui.iconText((TextView) findViewById(R.id.btnLogout), R.drawable.ic_rc_person, 18);
 
         findViewById(R.id.btnSaveProfile).setOnClickListener(v -> {
             String n = name.getText().toString().trim();
