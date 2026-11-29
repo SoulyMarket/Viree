@@ -27,6 +27,8 @@ public final class Extras {
     public static final String CRASH_REASON = "com.ridecrew.app.CRASH_REASON";
     /** Vrai pour envoyer l'alerte tout de suite (bouton SOS). */
     public static final String SEND_NOW = "com.ridecrew.app.SEND_NOW";
+    /** Index de l onglet quitte (int) : la bulle de la barre du bas glisse depuis cet onglet. */
+    public static final String NAV_FROM = "com.ridecrew.app.NAV_FROM";
     /** Nom de l'utilisateur qui vient de s'inscrire ou de se connecter (String). */
     public static final String USER_NAME = "com.ridecrew.app.USER_NAME";
 }

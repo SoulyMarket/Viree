@@ -37,7 +37,6 @@ public class EditorialScreensTest {
         assertTrue(greeting.getText().length() > 0);
         assertTrue(subtitle.getText().length() > 0);
         assertEquals(FakeData.nextRide().title, ((TextView) a.findViewById(R.id.nextTitle)).getText().toString());
-        assertEquals(View.VISIBLE, a.findViewById(R.id.routeArt).getVisibility());
     }
 
     @Test

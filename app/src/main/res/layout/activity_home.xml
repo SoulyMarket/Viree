@@ -10,15 +10,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ImageView
-        android:id="@+id/routeArt"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.55"
-        android:importantForAccessibility="no"
-        android:scaleType="centerCrop"
-        android:src="@drawable/bg_route_line" />
-
     <LinearLayout
         android:id="@+id/root"
         android:layout_width="match_parent"

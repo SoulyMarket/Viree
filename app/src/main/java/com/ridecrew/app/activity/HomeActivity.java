@@ -82,6 +82,14 @@ public class HomeActivity extends BaseActivity {
         Ui.topIcon((TextView) findViewById(R.id.homeEmpty), R.drawable.ic_rc_speed, 56, R.color.text_secondary);
     }
 
+    /** Retour a l'accueil depuis un autre onglet (CLEAR_TOP) : la bulle glisse de l'onglet quitte jusqu'a Rides. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        BottomNav.animateFrom(this, BottomNav.RIDES, intent.getIntExtra(Extras.NAV_FROM, BottomNav.NONE));
+    }
+
     @Override
     protected void onResume() {
         super.onResume();

@@ -2,11 +2,11 @@
 <!--
   Projet       : Viree
   Fichier      : view_bottom_nav.xml
-  Description  : Barre de navigation flottante en verre : quatre onglets (Rides, Chats, Map, Profile) avec icones seules.
+  Description  : Barre de navigation flottante en verre : quatre onglets (icones seules) et une bulle de selection qui glisse sous l icone active.
   Responsable(s) :
     - Nom Prénom
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/bottomNav"
     android:layout_width="match_parent"
     android:layout_height="@dimen/nav_height"
@@ -14,10 +14,24 @@
     android:layout_marginRight="@dimen/nav_margin"
     android:layout_marginBottom="@dimen/nav_margin"
     android:background="@drawable/bg_bottom_bar"
-    android:gravity="center"
-    android:orientation="horizontal"
     android:paddingLeft="8dp"
     android:paddingRight="8dp">
+
+    <!-- Bulle de selection : glisse sous l icone de l onglet actif -->
+    <View
+        android:id="@+id/navBubble"
+        android:layout_width="56dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_vertical|start"
+        android:background="@drawable/bg_nav_pill"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/navItems"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="horizontal">
 
     <LinearLayout
         android:id="@+id/navRides"
@@ -134,4 +148,5 @@
             android:text="@string/nav_profile"
             android:visibility="gone" />
     </LinearLayout>
-</LinearLayout>
+    </LinearLayout>
+</FrameLayout>
