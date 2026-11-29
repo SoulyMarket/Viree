@@ -28,6 +28,10 @@ import com.ridecrew.app.ui.components.RcBottomBar
 import com.ridecrew.app.ui.screens.auth.FirebaseMissingScreen
 import com.ridecrew.app.ui.screens.auth.LoginScreen
 import com.ridecrew.app.ui.screens.auth.SignupScreen
+import com.ridecrew.app.ui.screens.contacts.ContactsScreen
+import com.ridecrew.app.ui.screens.friends.FriendsScreen
+import com.ridecrew.app.ui.screens.permissions.PermissionsScreen
+import com.ridecrew.app.ui.screens.profile.ProfileScreen
 
 private val tabs = listOf(
     BottomTab(Routes.RIDES, "Rides", "two_wheeler"),
@@ -97,21 +101,40 @@ private fun AppNavHost(nav: NavHostController, start: String) {
             )
         }
 
-        composable(Routes.ONB_CONTACTS) { PlaceholderScreen("Emergency contacts") }
-        composable(Routes.ONB_PROFILE) { PlaceholderScreen("Rider profile") }
-        composable(Routes.ONB_PERMISSIONS) { PlaceholderScreen("Permissions") }
+        composable(Routes.ONB_CONTACTS) {
+            ContactsScreen(onboarding = true, onBack = {}, onDone = { nav.navigate(Routes.ONB_PROFILE) })
+        }
+        composable(Routes.ONB_PROFILE) {
+            ProfileScreen(
+                onboarding = true, onOpenContacts = {}, onOpenFriends = {}, onOpenHistory = {}, onOpenSettings = {}, onOpenPermissions = {},
+                onDone = { nav.navigate(Routes.ONB_PERMISSIONS) },
+            )
+        }
+        composable(Routes.ONB_PERMISSIONS) {
+            PermissionsScreen(onboarding = true, onBack = {}, onDone = { nav.navigate(Routes.RIDES) { popUpTo(0) { inclusive = true } } })
+        }
 
         composable(Routes.RIDES) { PlaceholderScreen("Your rides") }
         composable(Routes.CHATS) { PlaceholderScreen("Chats") }
         composable(Routes.MAP) { PlaceholderScreen("Map") }
-        composable(Routes.PROFILE) { PlaceholderScreen("Rider profile") }
+        composable(Routes.PROFILE) {
+            ProfileScreen(
+                onboarding = false,
+                onOpenContacts = { nav.navigate(Routes.CONTACTS) },
+                onOpenFriends = { nav.navigate(Routes.FRIENDS) },
+                onOpenHistory = { nav.navigate(Routes.HISTORY) },
+                onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                onOpenPermissions = { nav.navigate(Routes.PERMISSIONS) },
+                onDone = {},
+            )
+        }
 
-        composable(Routes.CONTACTS) { PlaceholderScreen("Emergency contacts", back) }
-        composable(Routes.FRIENDS) { PlaceholderScreen("Friends", back) }
+        composable(Routes.CONTACTS) { ContactsScreen(onboarding = false, onBack = back, onDone = back) }
+        composable(Routes.FRIENDS) { FriendsScreen(onBack = back, onPlanRide = { nav.navigate(Routes.PLAN) }) }
         composable(Routes.HISTORY) { PlaceholderScreen("Ride history", back) }
         composable(Routes.HISTORY_DETAIL) { PlaceholderScreen("Ride", back) }
         composable(Routes.SETTINGS) { PlaceholderScreen("Privacy and maps", back) }
-        composable(Routes.PERMISSIONS) { PlaceholderScreen("Permissions", back) }
+        composable(Routes.PERMISSIONS) { PermissionsScreen(onboarding = false, onBack = back, onDone = back) }
         composable(Routes.PLAN) { PlaceholderScreen("Plan a ride", back) }
         composable(Routes.ROUTE_PREVIEW) { PlaceholderScreen("Route preview", back) }
         composable(Routes.RIDE, rideArg()) { PlaceholderScreen("Ride details", back) }

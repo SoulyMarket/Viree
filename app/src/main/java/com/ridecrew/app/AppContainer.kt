@@ -10,7 +10,13 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ridecrew.app.data.repo.AuthRepository
+import com.ridecrew.app.data.repo.FriendsRepository
+import com.ridecrew.app.data.repo.UserRepository
 import com.ridecrew.app.data.settings.SettingsRepository
+import com.ridecrew.app.util.SmsSender
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 /**
  * Manual dependency injection (no Hilt). One instance lives in [RideCrewApp]; screens get it
@@ -20,12 +26,25 @@ class AppContainer(val app: Application) {
     /** False when google-services.json is missing: the app then explains how to set Firebase up. */
     val firebaseReady: Boolean = FirebaseApp.getApps(app).isNotEmpty() || FirebaseApp.initializeApp(app) != null
 
+    /** Lives as long as the process. Used for work that must outlive any one screen. */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     val settings = SettingsRepository(app)
+    val sms = SmsSender(app)
 
     private val firebaseAuth by lazy { FirebaseAuth.getInstance() }
     private val firestore by lazy { FirebaseFirestore.getInstance() }
 
     val auth: AuthRepository by lazy { AuthRepository(firebaseAuth, firestore) }
+    val users: UserRepository by lazy { UserRepository(auth, firestore) }
+    val friends: FriendsRepository by lazy { FriendsRepository(auth, users, firestore) }
+
+    val session: SessionManager by lazy { SessionManager(this, appScope) }
+
+    /** Called once from [RideCrewApp.onCreate]. */
+    fun onAppStart() {
+        if (firebaseReady) session.start()
+    }
 }
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer not provided") }
