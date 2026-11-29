@@ -337,8 +337,9 @@
     <string name="pre_jacket">Blouson et gants mis</string>
     <string name="pre_bike">Pneus, freins et feux vérifiés</string>
     <string name="pre_crash">Détection de chute</string>
-    <string name="pre_crash_on">Détection de chute : activée</string>
-    <string name="pre_crash_off">Détection de chute : désactivée</string>
+    <string name="history_stars_description">%1$d sur 5 étoiles</string>
+    <string name="pre_crash_on">Activée : une alerte part toute seule en cas de chute</string>
+    <string name="pre_crash_off">Désactivée : aucune alerte automatique en cas de chute</string>
     <string name="pre_start">Démarrer la sortie</string>
     <string name="pre_join">Rejoindre la sortie</string>
     <string name="pre_unchecked_title">Équipement non vérifié</string>

@@ -46,7 +46,8 @@
         android:paddingLeft="@dimen/screen_padding"
         android:paddingTop="4dp"
         android:paddingRight="@dimen/screen_padding"
-        android:paddingBottom="16dp" />
+        android:paddingBottom="16dp"
+        android:scrollbars="none" />
 
     <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

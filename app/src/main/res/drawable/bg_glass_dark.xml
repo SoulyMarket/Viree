@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : Viree
+  Fichier      : bg_glass_dark.xml
+  Description  : Verre fonce presque opaque pour les cartes posees sur une carte : le trace et les points ne transparaissent plus.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_dark_fill" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
+            <corners android:radius="@dimen/radius_card" />
+        </shape>
+    </item>
+    <item
+        android:left="24dp"
+        android:right="24dp"
+        android:top="1dp"
+        android:height="1dp"
+        android:gravity="top">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_highlight" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -10,4 +10,7 @@
     <declare-styleable name="SlideToConfirmView">
         <attr name="slideText" format="string|reference" />
     </declare-styleable>
+    <declare-styleable name="RideMapView">
+        <attr name="cornerRadius" format="dimension" />
+    </declare-styleable>
 </resources>

@@ -116,6 +116,23 @@ public class RideMapView extends View {
     public RideMapView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         density = getResources().getDisplayMetrics().density;
+        float radius = 0f;
+        if (attrs != null) {
+            android.content.res.TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.RideMapView);
+            radius = a.getDimension(R.styleable.RideMapView_cornerRadius, 0f);
+            a.recycle();
+        }
+        if (radius > 0f) {
+            // Coins arrondis propres a la vue (valable des Android 5) : la carte est rognee selon son contour.
+            final float r = radius;
+            setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, android.graphics.Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r);
+                }
+            });
+            setClipToOutline(true);
+        }
         bgPaint.setColor(ContextCompat.getColor(context, R.color.map_bg));
         roadPaint.setColor(ContextCompat.getColor(context, R.color.border_card));
         roadPaint.setStyle(Paint.Style.STROKE);
@@ -399,8 +416,9 @@ public class RideMapView extends View {
 
     private void drawRider(Canvas canvas, int i, float w, float h) {
         Rider r = riders.get(i);
-        float cx = dispX[i] * w;
-        float cy = dispY[i] * h;
+        float edge = 16f * density;   // un point ne sort jamais de la carte (Depart et Arrivee etaient rognes)
+        float cx = Math.max(edge, Math.min(w - edge, dispX[i] * w));
+        float cy = Math.max(edge, Math.min(h - edge, dispY[i] * h));
         if (r.self) {
             // Anneau qui s'elargit et s'efface, puis point blanc entoure d'un anneau bordeaux.
             if (pulseAnim != null) {
@@ -418,8 +436,9 @@ public class RideMapView extends View {
     /** Etiquette d un motard : posee a droite du point (a gauche pres du bord), sur une pastille sombre, et remontee tant qu elle toucherait une etiquette deja posee. */
     private void drawLabel(Canvas canvas, int i, float w, float h) {
         Rider r = riders.get(i);
-        float cx = dispX[i] * w;
-        float cy = dispY[i] * h;
+        float edge = 16f * density;
+        float cx = Math.max(edge, Math.min(w - edge, dispX[i] * w));
+        float cy = Math.max(edge, Math.min(h - edge, dispY[i] * h));
         float textWidth = textPaint.measureText(r.label);
         boolean flip = cx + 18f * density + textWidth > w - 8f * density;
         float tx = flip ? cx - 18f * density - textWidth : cx + 18f * density;

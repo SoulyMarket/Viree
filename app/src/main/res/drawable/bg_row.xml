@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : Viree
+  Fichier      : bg_row.xml
+  Description  : Verre pour les lignes de liste et les cartes courtes : coins de 20dp (28dp les faisaient ressembler a des capsules).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_fill" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
+            <corners android:radius="@dimen/radius_card_small" />
+        </shape>
+    </item>
+    <item
+        android:left="18dp"
+        android:right="18dp"
+        android:top="1dp"
+        android:height="1dp"
+        android:gravity="top">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_highlight" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+</layer-list>

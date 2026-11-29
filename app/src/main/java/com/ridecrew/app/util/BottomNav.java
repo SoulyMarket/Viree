@@ -92,11 +92,17 @@ public final class BottomNav {
         });
     }
 
-    /** Abscisse de la bulle pour qu'elle soit centree sous l'icone de l'onglet {@code tab}. */
+    /**
+     * Translation de la bulle pour que son centre tombe exactement sur le centre de l'icone de l'onglet {@code tab}.
+     * La bulle est placee au bord du cadre (apres son remplissage) : on retranche sa position de depart, sinon elle
+     * serait decalee de la valeur du remplissage de la barre (8dp) vers la droite.
+     */
     private static float xFor(Activity activity, int tab) {
         View bubble = activity.findViewById(R.id.navBubble);
         View item = activity.findViewById(ITEM_IDS[tab]);
-        return activity.findViewById(R.id.navItems).getLeft() + item.getLeft() + (item.getWidth() - bubble.getWidth()) / 2f;
+        View icon = activity.findViewById(ICON_IDS[tab]);
+        float iconCenter = activity.findViewById(R.id.navItems).getLeft() + item.getLeft() + icon.getLeft() + icon.getWidth() / 2f;
+        return iconCenter - bubble.getWidth() / 2f - bubble.getLeft();
     }
 
     /** Glissement "liquide" : la bulle s'etire un peu en route puis reprend sa forme. */

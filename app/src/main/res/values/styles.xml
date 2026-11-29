@@ -209,7 +209,7 @@
     </style>
 
     <style name="Widget.RC.Card" parent="android:Widget">
-        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:background">@drawable/bg_row</item>
         <item name="android:orientation">vertical</item>
         <item name="android:paddingLeft">16dp</item>
         <item name="android:paddingRight">16dp</item>

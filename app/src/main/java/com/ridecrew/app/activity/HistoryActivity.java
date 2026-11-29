@@ -11,7 +11,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RadioGroup;
-import android.widget.RatingBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -24,6 +23,7 @@ import com.ridecrew.app.model.HistoryEntry;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Fmt;
 import com.ridecrew.app.util.Ui;
+import com.ridecrew.app.view.StarRatingView;
 import com.ridecrew.app.view.NonScrollListView;
 import com.ridecrew.app.view.RideMapView;
 
@@ -63,7 +63,7 @@ public class HistoryActivity extends BaseActivity {
 
         final RadioGroup surface = findViewById(R.id.radioSurface);
         final RadioGroup traffic = findViewById(R.id.radioTraffic);
-        final RatingBar stars = findViewById(R.id.ratingStars);
+        final StarRatingView stars = findViewById(R.id.ratingStars);
         if (!FakeData.history.isEmpty()) {
             HistoryEntry last = FakeData.history.get(0);
             surface.check("bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);

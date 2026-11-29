@@ -7,6 +7,7 @@
     - Nom Prénom
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -17,7 +18,11 @@
     <com.ridecrew.app.view.RideMapView
         android:id="@+id/routesMap"
         android:layout_width="match_parent"
-        android:layout_height="220dp" />
+        android:layout_height="220dp"
+        android:layout_marginLeft="@dimen/screen_padding"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="@dimen/screen_padding"
+        app:cornerRadius="20dp" />
 
     <TextView
         android:id="@+id/smartNote"
@@ -50,7 +55,8 @@
         android:clipToPadding="false"
         android:divider="@color/transparent"
         android:dividerHeight="10dp"
-        android:padding="@dimen/screen_padding" />
+        android:padding="@dimen/screen_padding"
+        android:scrollbars="none" />
 
     <Button
         android:id="@+id/btnUseRoute"

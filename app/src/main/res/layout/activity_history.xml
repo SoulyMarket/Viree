@@ -246,16 +246,11 @@
                     android:text="@string/history_busy" />
             </RadioGroup>
 
-            <RatingBar
+            <com.ridecrew.app.view.StarRatingView
                 android:id="@+id/ratingStars"
-                style="?android:attr/ratingBarStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:numStars="5"
-                android:progressTint="@color/accent"
-                android:secondaryProgressTint="@color/chip_border"
-                android:stepSize="1" />
+                android:layout_marginTop="12dp" />
 
             <Button
                 android:id="@+id/btnSaveRating"

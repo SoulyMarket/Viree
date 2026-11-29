@@ -52,10 +52,19 @@ public class NavBubbleTest {
         for (int i = 0; i < count; i++) Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMillis(16));
     }
 
+    private static final int[] ICONS = {R.id.navRidesIcon, R.id.navChatsIcon, R.id.navMapIcon, R.id.navProfileIcon};
+
+    /** Abscisse du centre de l icone de l onglet, dans le repere de la barre. */
+    private static float iconCenter(android.app.Activity a, int tab) {
+        View item = a.findViewById(ITEMS[tab]);
+        View icon = a.findViewById(ICONS[tab]);
+        return a.findViewById(R.id.navItems).getLeft() + item.getLeft() + icon.getLeft() + icon.getWidth() / 2f;
+    }
+
+    /** Translation que doit avoir la bulle pour que son centre soit exactement sur l icone. */
     private static float xFor(android.app.Activity a, int tab) {
         View bubble = a.findViewById(R.id.navBubble);
-        View item = a.findViewById(ITEMS[tab]);
-        return a.findViewById(R.id.navItems).getLeft() + item.getLeft() + (item.getWidth() - bubble.getWidth()) / 2f;
+        return iconCenter(a, tab) - bubble.getWidth() / 2f - bubble.getLeft();
     }
 
     private HomeActivity home(Integer from) {
@@ -70,6 +79,29 @@ public class NavBubbleTest {
         assertNotNull(a.findViewById(R.id.navBubble));
         assertTrue(a.findViewById(R.id.navBubble).getWidth() > 0);
         assertEquals(xFor(a, BottomNav.RIDES), a.findViewById(R.id.navBubble).getTranslationX(), 1f);
+    }
+
+    @Test
+    public void bubbleIsCenteredOnTheIconOfEveryTab() {
+        Class<?>[] screens = {HomeActivity.class, ChatsActivity.class, MapActivity.class, com.ridecrew.app.activity.ProfileActivity.class};
+        for (int tab = 0; tab < screens.length; tab++) {
+            android.app.Activity a = (android.app.Activity) Robolectric.buildActivity((Class<? extends android.app.Activity>) screens[tab],
+                    new Intent(ApplicationProvider.getApplicationContext(), screens[tab])).setup().visible().get();
+            View bubble = a.findViewById(R.id.navBubble);
+            View nav = a.findViewById(R.id.bottomNav);
+            float bubbleCenter = bubble.getLeft() + bubble.getTranslationX() + bubble.getWidth() / 2f;
+            assertEquals("bulle centree sur l icone " + tab, iconCenter(a, tab), bubbleCenter, 0.6f);
+            assertTrue("la bulle reste dans la barre", bubbleCenter - bubble.getWidth() / 2f >= 0 && bubbleCenter + bubble.getWidth() / 2f <= nav.getWidth());
+        }
+    }
+
+    @Test
+    public void barIsSymmetricalAroundItsCenter() {
+        HomeActivity a = home(null);
+        float first = iconCenter(a, 0);
+        float last = iconCenter(a, 3);
+        float width = a.findViewById(R.id.bottomNav).getWidth();
+        assertEquals("marges egales a gauche et a droite", first, width - last, 1f);
     }
 
     @Test

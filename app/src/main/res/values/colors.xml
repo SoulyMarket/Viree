@@ -18,6 +18,7 @@
     <color name="glass_edge">#1CFFFFFF</color>
     <color name="glass_highlight">#33FFFFFF</color>
     <color name="nav_fill">#D9100A0C</color>
+    <color name="glass_dark_fill">#F2100A0C</color>
     <color name="dialog_fill">#F2170D11</color>
     <color name="dialog_fill_blur">#B3170D11</color>
 

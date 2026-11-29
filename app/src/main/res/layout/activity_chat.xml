@@ -27,7 +27,8 @@
         android:paddingRight="@dimen/screen_padding"
         android:paddingBottom="8dp"
         android:stackFromBottom="true"
-        android:transcriptMode="alwaysScroll" />
+        android:transcriptMode="alwaysScroll"
+        android:scrollbars="none" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
