@@ -2,15 +2,15 @@
 <!--
   Projet       : Viree
   Fichier      : bg_bubble_own.xml
-  Description  : Bulle de chat de l'utilisateur (a droite) : bordeaux #641220, coin bas-droit reduit.
+  Description  : Bulle de chat de l'utilisateur : aplat bordeaux, coins de 22dp, coin bas droit resserre.
   Responsable(s) :
     - Nom Prénom
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/bubble_own" />
     <corners
-        android:topLeftRadius="16dp"
-        android:topRightRadius="16dp"
-        android:bottomLeftRadius="16dp"
-        android:bottomRightRadius="4dp" />
+        android:topLeftRadius="@dimen/radius_bubble"
+        android:topRightRadius="@dimen/radius_bubble"
+        android:bottomLeftRadius="@dimen/radius_bubble"
+        android:bottomRightRadius="6dp" />
 </shape>

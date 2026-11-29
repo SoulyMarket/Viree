@@ -2,12 +2,12 @@
 <!--
   Projet       : Viree
   Fichier      : bg_dialog.xml
-  Description  : Fond des boites de dialogue et des menus contextuels : #1F1115, rayon 18dp.
+  Description  : Fond des boites de dialogue et des menus : verre sombre presque opaque, coins de 32dp.
   Responsable(s) :
     - Nom Prénom
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface_raised" />
-    <stroke android:width="1dp" android:color="@color/border_input" />
-    <corners android:radius="@dimen/radius_card" />
+    <solid android:color="@color/dialog_fill" />
+    <stroke android:width="1dp" android:color="@color/glass_edge" />
+    <corners android:radius="@dimen/radius_dialog" />
 </shape>

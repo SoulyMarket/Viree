@@ -84,6 +84,32 @@ public class DesignRulesTest {
     }
 
     @Test
+    public void cardFamilyUsesGlass() throws IOException {
+        String[] cards = {"bg_card", "bg_card_raised", "bg_card_selected", "bg_tile", "bg_chip", "bg_input", "bg_notice", "bg_dialog"};
+        for (String c : cards) {
+            String t = text(new File(main(), "res/drawable/" + c + ".xml"));
+            assertTrue(c + " doit utiliser le verre", t.contains("glass_fill") || t.contains("glass_edge") || t.contains("@drawable/bg_glass"));
+        }
+        assertTrue(new File(main(), "res/drawable/bg_glass.xml").exists());
+    }
+
+    @Test
+    public void primaryButtonIsTheGradientWithStates() throws IOException {
+        String t = text(new File(main(), "res/drawable/bg_button_primary.xml"));
+        assertTrue("etat appuye", t.contains("state_pressed"));
+        assertTrue("etat desactive", t.contains("state_enabled"));
+        assertTrue("degrade haut", t.contains("@color/btn_top"));
+        assertTrue("degrade bas", t.contains("@color/btn_bottom"));
+        assertTrue("forme pilule", t.contains("@dimen/radius_button"));
+    }
+
+    @Test
+    public void ghostButtonHasNoGradient() throws IOException {
+        assertTrue(!text(new File(main(), "res/drawable/bg_button_outline.xml")).contains("<gradient"));
+        assertTrue(text(new File(main(), "res/drawable/bg_button_outline.xml")).contains("glass_edge"));
+    }
+
+    @Test
     public void arimoFontFilesExist() {
         for (String name : new String[]{"arimo_regular.ttf", "arimo_bold.ttf"}) {
             File f = new File(main(), "res/font/" + name);

@@ -2,7 +2,7 @@
 <!--
   Projet       : Viree
   Fichier      : bg_chip.xml
-  Description  : Puce (signal rapide) en forme de pilule : fond #1A0C10, bordure #541C28. Etat coche = option selectionnee.
+  Description  : Puce ou bouton radio en pilule : verre, et bord rose quand elle est cochee.
   Responsable(s) :
     - Nom Prénom
 -->
@@ -10,15 +10,15 @@
     <item android:state_checked="true">
         <shape android:shape="rectangle">
             <solid android:color="@color/selected_bg" />
-            <stroke android:width="2dp" android:color="@color/selected_border" />
-            <corners android:radius="40dp" />
+            <stroke android:width="1.5dp" android:color="@color/selected_border" />
+            <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/chip_bg" />
-            <stroke android:width="1dp" android:color="@color/chip_border" />
-            <corners android:radius="40dp" />
+            <solid android:color="@color/glass_fill" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
+            <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
 </selector>

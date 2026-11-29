@@ -11,8 +11,10 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.AttributeSet;
@@ -115,6 +117,7 @@ public class SlideToConfirmView extends View {
 
     /** Couleur de la piste (par defaut bordeaux primaire). */
     public void setTrackColor(int color) {
+        trackPaint.setShader(null);
         trackPaint.setColor(color);
         invalidate();
     }
@@ -145,6 +148,15 @@ public class SlideToConfirmView extends View {
 
     private float progress() {
         return Math.min(1f, Math.max(0f, offset / maxTravel()));
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        // La piste est un bouton : elle reprend le degrade vertical des boutons principaux.
+        trackPaint.setShader(new LinearGradient(0, 0, 0, trackHeight,
+                ContextCompat.getColor(getContext(), R.color.btn_top), ContextCompat.getColor(getContext(), R.color.btn_bottom),
+                Shader.TileMode.CLAMP));
     }
 
     @Override

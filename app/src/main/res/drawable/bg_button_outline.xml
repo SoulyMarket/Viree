@@ -2,23 +2,23 @@
 <!--
   Projet       : Viree
   Fichier      : bg_button_outline.xml
-  Description  : Bouton secondaire : transparent avec bordure #51353D, rayon 12dp.
+  Description  : Bouton secondaire (fantome) en pilule : verre translucide avec bord clair, sans degrade.
   Responsable(s) :
     - Nom Prénom
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/surface_raised" />
-            <stroke android:width="1dp" android:color="@color/border_outline" />
-            <corners android:radius="@dimen/radius_input" />
+            <solid android:color="@color/glass_edge" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
+            <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/transparent" />
-            <stroke android:width="1dp" android:color="@color/border_outline" />
-            <corners android:radius="@dimen/radius_input" />
+            <solid android:color="@color/glass_fill" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
+            <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
 </selector>

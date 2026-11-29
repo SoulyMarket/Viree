@@ -2,12 +2,10 @@
 <!--
   Projet       : Viree
   Fichier      : bg_card.xml
-  Description  : Forme (shape) de la carte standard : fond #150D10, bordure 1dp, rayon 18dp.
+  Description  : Carte : alias de la surface en verre (bg_glass), coins de 28dp.
   Responsable(s) :
     - Nom Prénom
 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface_card" />
-    <stroke android:width="1dp" android:color="@color/border_card" />
-    <corners android:radius="@dimen/radius_card" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_glass" />
+</layer-list>

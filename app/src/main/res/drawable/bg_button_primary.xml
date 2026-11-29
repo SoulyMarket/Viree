@@ -2,14 +2,19 @@
 <!--
   Projet       : Viree
   Fichier      : bg_button_primary.xml
-  Description  : Bouton principal : bordeaux #641220, rayon 16dp, plus sombre (#521019) quand il est presse.
+  Description  : Bouton principal en pilule : degrade vertical bordeaux (seul degrade de l'app), plus sombre presse, a plat desactive.
   Responsable(s) :
     - Nom Prénom
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/primary_pressed" />
+            <gradient
+                android:angle="270"
+                android:endColor="@color/btn_bottom_pressed"
+                android:startColor="@color/btn_top_pressed"
+                android:type="linear" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
             <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
@@ -21,7 +26,12 @@
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/primary" />
+            <gradient
+                android:angle="270"
+                android:endColor="@color/btn_bottom"
+                android:startColor="@color/btn_top"
+                android:type="linear" />
+            <stroke android:width="1dp" android:color="@color/glass_edge" />
             <corners android:radius="@dimen/radius_button" />
         </shape>
     </item>
