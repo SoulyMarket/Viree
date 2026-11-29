@@ -7,14 +7,22 @@
     - Nom Prénom
 -->
 <resources>
-    <!-- Degrades d'ecran -->
-    <color name="bg_start">#2B0B13</color>
-    <color name="bg_mid">#12080A</color>
+    <!-- Fonds d'ecran : aplats, aucun degrade -->
+    <color name="bg_page">#0A0708</color>
+    <color name="bg_alarm">#12060A</color>
+    <color name="bg_crash">#1A060B</color>
     <color name="bg_end">#050405</color>
-    <color name="alarm_top">#27080F</color>
-    <color name="alarm_mid">#11080A</color>
-    <color name="crash_top">#450B16</color>
-    <color name="crash_mid">#1E060B</color>
+
+    <!-- Verre : remplissage, bord et reflet -->
+    <color name="glass_fill">#12FFFFFF</color>
+    <color name="glass_edge">#1CFFFFFF</color>
+    <color name="glass_highlight">#33FFFFFF</color>
+
+    <!-- Degrade des boutons (seul degrade de l'application) -->
+    <color name="btn_top">#8E1B30</color>
+    <color name="btn_bottom">#5C1020</color>
+    <color name="btn_top_pressed">#6E1526</color>
+    <color name="btn_bottom_pressed">#451019</color>
 
     <!-- Surfaces -->
     <color name="surface_card">#150D10</color>

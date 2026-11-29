@@ -1,27 +1,23 @@
 /*
  * Projet       : Viree
  * Fichier      : GradientBackground.java
- * Description  : Fabrique de degrades plein ecran : 160 degres (par defaut), vertical alarme et vertical crash.
+ * Description  : Fabrique des fonds d'ecran : aplats unis (aucun degrade), couleur normale, alarme ou crash.
  * Responsable(s) :
  *   - Nom Prénom
  */
 package com.ridecrew.app.view;
 
 import android.content.Context;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.PaintDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
 
 import androidx.core.content.ContextCompat;
 
 import com.ridecrew.app.R;
 
 /**
- * Cree les fonds d'ecran en degrade. Le degrade par defaut reproduit exactement le CSS
- * {@code linear-gradient(160deg, #2B0B13 0%, #12080A 45%, #050405 100%)} quelle que soit la taille de l'ecran.
+ * Cree les fonds d'ecran. Le design de Viree n'utilise aucun degrade en dehors des boutons : chaque fond est donc
+ * un aplat. Le nom de la classe est conserve pour ne pas toucher aux activites qui l'appellent.
  */
 public final class GradientBackground {
     public static final int DEFAULT = 0;
@@ -31,45 +27,18 @@ public final class GradientBackground {
     private GradientBackground() { }
 
     public static Drawable create(Context context, int kind) {
-        final int[] colors;
-        final float[] positions;
-        final float angle;
+        int color;
         switch (kind) {
             case ALARM:
-                colors = new int[]{c(context, R.color.alarm_top), c(context, R.color.alarm_mid), c(context, R.color.bg_end)};
-                positions = new float[]{0f, 0.45f, 1f};
-                angle = 180f;
+                color = R.color.bg_alarm;
                 break;
             case CRASH:
-                colors = new int[]{c(context, R.color.crash_top), c(context, R.color.crash_mid), c(context, R.color.bg_end)};
-                positions = new float[]{0f, 0.55f, 1f};
-                angle = 180f;
+                color = R.color.bg_crash;
                 break;
             default:
-                colors = new int[]{c(context, R.color.bg_start), c(context, R.color.bg_mid), c(context, R.color.bg_end)};
-                positions = new float[]{0f, 0.45f, 1f};
-                angle = 160f;
+                color = R.color.bg_page;
                 break;
         }
-        PaintDrawable drawable = new PaintDrawable();
-        drawable.setShape(new RectShape());
-        drawable.setShaderFactory(new ShapeDrawable.ShaderFactory() {
-            @Override
-            public Shader resize(int width, int height) {
-                double a = Math.toRadians(angle);
-                float dx = (float) Math.sin(a);
-                float dy = (float) -Math.cos(a);
-                float length = Math.abs(width * dx) + Math.abs(height * dy);
-                float cx = width / 2f;
-                float cy = height / 2f;
-                return new LinearGradient(cx - dx * length / 2f, cy - dy * length / 2f,
-                        cx + dx * length / 2f, cy + dy * length / 2f, colors, positions, Shader.TileMode.CLAMP);
-            }
-        });
-        return drawable;
-    }
-
-    private static int c(Context context, int res) {
-        return ContextCompat.getColor(context, res);
+        return new ColorDrawable(ContextCompat.getColor(context, color));
     }
 }

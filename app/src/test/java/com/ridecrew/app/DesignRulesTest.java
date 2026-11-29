@@ -64,6 +64,25 @@ public class DesignRulesTest {
         }
     }
 
+    /** Seuls les boutons ont droit a un degrade : fichiers bg_button_*, bg_toggle*, bg_slide* et la piste du curseur. */
+    @Test
+    public void noGradientOutsideButtons() throws IOException {
+        List<String> offenders = new ArrayList<>();
+        for (File f : files(new File(main(), "res"), ".xml")) {
+            String n = f.getName();
+            boolean allowed = n.startsWith("bg_button_") || n.startsWith("bg_toggle") || n.startsWith("bg_slide");
+            if (!allowed && text(f).contains("<gradient")) offenders.add(n);
+        }
+        for (File f : files(new File(main(), "java"), ".java")) {
+            String t = text(f);
+            boolean allowed = f.getName().equals("SlideToConfirmView.java");
+            if (!allowed && (t.contains("LinearGradient") || t.contains("RadialGradient") || t.contains("SweepGradient"))) {
+                offenders.add(f.getName());
+            }
+        }
+        assertEquals("Degrade interdit hors boutons : " + offenders, 0, offenders.size());
+    }
+
     @Test
     public void arimoFontFilesExist() {
         for (String name : new String[]{"arimo_regular.ttf", "arimo_bold.ttf"}) {

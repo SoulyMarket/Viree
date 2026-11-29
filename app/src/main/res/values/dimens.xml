@@ -7,10 +7,14 @@
     - Nom Prénom
 -->
 <resources>
-    <dimen name="radius_card">18dp</dimen>
-    <dimen name="radius_card_small">14dp</dimen>
-    <dimen name="radius_input">12dp</dimen>
-    <dimen name="radius_button">16dp</dimen>
+    <dimen name="radius_card">28dp</dimen>
+    <dimen name="radius_card_small">20dp</dimen>
+    <dimen name="radius_input">20dp</dimen>
+    <dimen name="radius_button">100dp</dimen>
+    <dimen name="radius_dialog">32dp</dimen>
+    <dimen name="radius_bubble">22dp</dimen>
+    <dimen name="nav_height">64dp</dimen>
+    <dimen name="nav_margin">14dp</dimen>
 
     <dimen name="touch_min">48dp</dimen>
     <dimen name="button_height">52dp</dimen>
