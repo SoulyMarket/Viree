@@ -10,6 +10,6 @@
     <style name="Text.Section17" parent="Text.Heading">
         <item name="android:textSize">@dimen/text_section</item>
         <item name="android:fontFamily">@font/space_grotesk_variable</item>
-        <item name="android:fontVariationSettings">&quot;wght&quot; 600</item>
+        <item name="android:fontVariationSettings">\"wght\" 600</item>
     </style>
 </resources>
