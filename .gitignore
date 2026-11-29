@@ -1,0 +1,23 @@
+# Secrets - never commit
+local.properties
+google-services.json
+*.jks
+*.keystore
+
+# Build output
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Design reference exported from the design tool (6 MB, not part of the app)
+Ride App*.html
