@@ -119,7 +119,6 @@
                     android:layout_height="wrap_content"
                     android:divider="@color/transparent"
                     android:dividerHeight="12dp"
-                    android:layoutAnimation="@anim/layout_list_stagger"
                     android:scrollbars="none" />
 
                 <TextView
@@ -138,7 +137,6 @@
                     android:layout_height="wrap_content"
                     android:divider="@color/transparent"
                     android:dividerHeight="12dp"
-                    android:layoutAnimation="@anim/layout_list_stagger"
                     android:scrollbars="none" />
 
                 <TextView

@@ -7,11 +7,15 @@
  */
 package com.ridecrew.app.activity;
 
+import android.app.ActivityOptions;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.transition.Transition;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -23,6 +27,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.transition.platform.MaterialSharedAxis;
 import com.ridecrew.app.R;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Motion;
@@ -56,6 +61,11 @@ public abstract class BaseActivity extends AppCompatActivity {
         return BottomNav.NONE;
     }
 
+    /** Axe de la transition entre ecrans : X (glissement lateral) par defaut, Y (montee) pour les ecrans plein ecran. */
+    protected int transitionAxis() {
+        return MaterialSharedAxis.X;
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -63,6 +73,7 @@ public abstract class BaseActivity extends AppCompatActivity {
                 SystemBarStyle.dark(Color.TRANSPARENT),
                 SystemBarStyle.dark(Color.TRANSPARENT));
         setContentView(layoutRes());
+        configureTransitions();
         getWindow().setBackgroundDrawable(GradientBackground.create(this, backgroundKind()));
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -89,13 +100,43 @@ public abstract class BaseActivity extends AppCompatActivity {
 
         onReady(savedInstanceState);
 
-        // Mouvement commun a tous les ecrans : effet d'appui sur les boutons et entree en cascade du contenu.
-        View root = findViewById(R.id.root);
-        Motion.pressAll(root);
-        if (savedInstanceState == null) {      // pas de rejeu apres une rotation d'ecran
-            Motion.enterScreen(root);
-            if (toolbar != null) Motion.enter(toolbar, 0);
+        // Mouvement commun : seul l'effet d'appui est garde ici ; l'entree de l'ecran est geree par les transitions Material.
+        Motion.pressAll(findViewById(R.id.root));
+    }
+
+    /** Transitions Material entre activites (axe partage) ; coupees quand l'utilisateur a desactive les animations. */
+    private void configureTransitions() {
+        Window w = getWindow();
+        if (!Motion.enabled()) {
+            w.setEnterTransition(null);
+            w.setExitTransition(null);
+            w.setReturnTransition(null);
+            w.setReenterTransition(null);
+            return;
         }
+        int axis = transitionAxis();
+        w.setEnterTransition(axisTransition(axis, true));
+        w.setExitTransition(axisTransition(axis, true));
+        w.setReturnTransition(axisTransition(axis, false));
+        w.setReenterTransition(axisTransition(axis, false));
+        w.setAllowEnterTransitionOverlap(true);
+        w.setAllowReturnTransitionOverlap(true);
+    }
+
+    private Transition axisTransition(int axis, boolean forward) {
+        MaterialSharedAxis t = new MaterialSharedAxis(axis, forward);
+        t.excludeTarget(android.R.id.statusBarBackground, true);
+        t.excludeTarget(android.R.id.navigationBarBackground, true);
+        return t;
+    }
+
+    /** Toute navigation passe par la transition de scene, sauf si l'appelant a deja choisi son animation (barre du bas). */
+    @Override
+    public void startActivity(Intent intent, @Nullable Bundle options) {
+        if (options == null && Motion.enabled()) {
+            options = ActivityOptions.makeSceneTransitionAnimation(this).toBundle();
+        }
+        super.startActivity(intent, options);
     }
 
     /**

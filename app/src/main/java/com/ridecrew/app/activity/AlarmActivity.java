@@ -63,6 +63,11 @@ public class AlarmActivity extends BaseActivity {
     }
 
     @Override
+    protected int transitionAxis() {
+        return com.google.android.material.transition.platform.MaterialSharedAxis.Y;
+    }
+
+    @Override
     protected int backgroundKind() {
         return GradientBackground.ALARM;
     }

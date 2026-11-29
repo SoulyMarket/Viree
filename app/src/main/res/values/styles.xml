@@ -22,6 +22,7 @@
         <item name="android:navigationBarColor">@color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowAnimationStyle">@style/Animation.RideCrew</item>
+        <item name="android:windowActivityTransitions">true</item>
         <item name="android:textViewStyle">@style/Text.Body</item>
         <item name="android:buttonStyle">@style/Widget.RC.Button.Primary</item>
         <item name="android:editTextStyle">@style/Widget.RC.Input</item>

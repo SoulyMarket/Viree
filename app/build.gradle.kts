@@ -21,6 +21,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // APK de comparaison (non debuggable) signe avec la cle de debug : permet de juger la fluidite hors mode debug.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -45,6 +47,7 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.core)
     implementation(libs.androidx.dynamicanimation)
+    implementation(libs.google.material)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

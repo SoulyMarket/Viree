@@ -9,6 +9,7 @@ package com.ridecrew.app.util;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -63,12 +64,15 @@ public final class BottomNav {
         if (target == RIDES) {
             // Retour a l'accueil : on referme tout ce qui est au-dessus.
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            from.startActivity(intent);
+            from.startActivity(intent, fade(from));
         } else {
-            from.startActivity(intent);
+            from.startActivity(intent, fade(from));
             if (!(from instanceof HomeActivity)) from.finish();
         }
-        // Entre onglets : fondu enchaine (pas de glissement, ce ne sont pas des ecrans empiles).
-        from.overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+    }
+
+    /** Entre onglets : fondu rapide (pas de glissement, ce ne sont pas des ecrans empiles). Vide si les animations sont coupees. */
+    private static Bundle fade(Activity from) {
+        return android.app.ActivityOptions.makeCustomAnimation(from, R.anim.fade_in, R.anim.fade_out).toBundle();
     }
 }
