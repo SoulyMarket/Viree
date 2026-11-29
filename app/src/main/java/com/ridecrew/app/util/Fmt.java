@@ -37,6 +37,23 @@ public final class Fmt {
         return new SimpleDateFormat("EEE HH:mm", Locale.FRENCH).format(new Date(millis)).toUpperCase(Locale.FRENCH);
     }
 
+    /** Nombre de jours calendaires entre maintenant et la date visee (jamais negatif). */
+    public static int daysUntil(long target, long now) {
+        long a = startOfDay(now);
+        long b = startOfDay(target);
+        return (int) Math.max(0, Math.round((b - a) / (24.0 * 3600_000.0)));
+    }
+
+    private static long startOfDay(long millis) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.setTimeInMillis(millis);
+        c.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        c.set(java.util.Calendar.MINUTE, 0);
+        c.set(java.util.Calendar.SECOND, 0);
+        c.set(java.util.Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
+    }
+
     public static String km(double km) {
         return km >= 100 ? String.format(Locale.FRANCE, "%.0f km", km) : String.format(Locale.FRANCE, "%.1f km", km);
     }

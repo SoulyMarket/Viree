@@ -103,9 +103,9 @@ public class HomeActivity extends BaseActivity {
         if (next == null) {
             subtitle.setText(R.string.home_subtitle_none);
         } else {
-            long days = (next.startMillis - System.currentTimeMillis()) / (24L * 3600_000L);
+            int days = Fmt.daysUntil(next.startMillis, System.currentTimeMillis());
             subtitle.setText(days <= 0 ? getString(R.string.home_subtitle_today)
-                    : getResources().getQuantityString(R.plurals.home_subtitle_days, (int) days, (int) days));
+                    : getResources().getQuantityString(R.plurals.home_subtitle_days, days, days));
         }
 
         View card = findViewById(R.id.nextCard);

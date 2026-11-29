@@ -18,7 +18,8 @@
     <color name="glass_edge">#1CFFFFFF</color>
     <color name="glass_highlight">#33FFFFFF</color>
     <color name="nav_fill">#D9100A0C</color>
-    <color name="dialog_fill">#EB170D11</color>
+    <color name="dialog_fill">#F2170D11</color>
+    <color name="dialog_fill_blur">#B3170D11</color>
 
     <!-- Degrade des boutons (seul degrade de l'application) -->
     <color name="btn_top">#8E1B30</color>

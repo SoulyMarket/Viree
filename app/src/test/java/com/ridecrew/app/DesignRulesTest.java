@@ -109,6 +109,29 @@ public class DesignRulesTest {
         assertTrue(text(new File(main(), "res/drawable/bg_button_outline.xml")).contains("glass_edge"));
     }
 
+    /** Le fond translucide des dialogues ne doit exister que quand le flou est reellement actif (jamais pour les menus ni les selecteurs). */
+    @Test
+    public void dialogFillIsOpaqueUnlessBlurIsActive() throws IOException {
+        assertTrue("pas de couleur translucide globale en values-v31", !new File(main(), "res/values-v31/colors.xml").exists());
+        String colors = text(new File(main(), "res/values/colors.xml"));
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("name=\"dialog_fill\">#([0-9A-Fa-f]{2})").matcher(colors);
+        assertTrue(m.find());
+        assertTrue("dialog_fill doit etre quasi opaque", Integer.parseInt(m.group(1), 16) >= 0xE0);
+        assertTrue(new File(main(), "res/drawable/bg_dialog_blur.xml").exists());
+    }
+
+    @Test
+    public void toolbarTitleIsCompact() throws IOException {
+        String styles = text(new File(main(), "res/values/styles.xml"));
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+                "name=\"ToolbarTitle\"[^>]*>(.*?)</style>", java.util.regex.Pattern.DOTALL).matcher(styles);
+        assertTrue(m.find());
+        java.util.regex.Matcher size = java.util.regex.Pattern.compile("textSize\">(\\d+)sp").matcher(m.group(1));
+        assertTrue(size.find());
+        assertTrue("titre de Toolbar trop grand pour une barre de 56dp a 200 % : " + size.group(1) + "sp",
+                Integer.parseInt(size.group(1)) <= 22);
+    }
+
     @Test
     public void arimoFontFilesExist() {
         for (String name : new String[]{"arimo_regular.ttf", "arimo_bold.ttf"}) {

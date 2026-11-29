@@ -125,7 +125,7 @@
     <!-- Titre de la Toolbar : leger et net, moins grand que le titre editorial -->
     <style name="ToolbarTitle" parent="Text.Body">
         <item name="android:fontFamily">@font/arimo_regular</item>
-        <item name="android:textSize">26sp</item>
+        <item name="android:textSize">22sp</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 

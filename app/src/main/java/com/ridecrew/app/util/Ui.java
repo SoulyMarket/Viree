@@ -82,6 +82,7 @@ public final class Ui {
         lp.setBlurBehindRadius(24);
         window.setAttributes(lp);
         window.setBackgroundBlurRadius(40);
+        window.setBackgroundDrawableResource(R.drawable.bg_dialog_blur);   // plus transparent : le flou est visible derriere
     }
 
     /** Affiche un dialogue et lui applique le flou d'arriere-plan quand il est disponible. */

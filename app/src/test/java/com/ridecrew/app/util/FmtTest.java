@@ -30,6 +30,24 @@ public class FmtTest {
         assertEquals("1 h 35 min", Fmt.duration(95));
     }
 
+    private static long at(int daysAhead, int hour, int minute) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.set(2026, java.util.Calendar.MARCH, 10, 0, 0, 0);
+        c.add(java.util.Calendar.DAY_OF_YEAR, daysAhead);
+        c.set(java.util.Calendar.HOUR_OF_DAY, hour);
+        c.set(java.util.Calendar.MINUTE, minute);
+        return c.getTimeInMillis();
+    }
+
+    @Test
+    public void daysUntil_counts_calendar_days_not_elapsed_hours() {
+        long now = at(0, 15, 0);
+        assertEquals("plus tard le meme jour", 0, Fmt.daysUntil(at(0, 18, 0), now));
+        assertEquals("demain 08:00 vu a 20:00", 1, Fmt.daysUntil(at(1, 8, 0), at(0, 20, 0)));
+        assertEquals("apres-demain 07:30 vu a 15:00", 2, Fmt.daysUntil(at(2, 7, 30), now));
+        assertEquals("deja passe : jamais negatif", 0, Fmt.daysUntil(at(0, 9, 0), now));
+    }
+
     @Test
     public void countdown_clock_is_zero_padded() {
         assertEquals("00:30", Fmt.clock(30));
