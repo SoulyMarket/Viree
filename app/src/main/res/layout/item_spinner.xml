@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : item_spinner.xml
+  Description  : Ligne affichee dans un Spinner ou une liste de suggestions : texte sur fond de carte.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Text.BodyMedium"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/touch_min"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp" />

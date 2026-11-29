@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : themes.xml
+  Description  : Theme de l'application (Android 8.0). Les versions plus recentes ajoutent des attributs dans values-v27 et values-v29.
+  Responsable(s) :
+    - Nom Prénom
+-->
 <resources>
-    <!-- Dark only. System bars are transparent and drawn edge to edge. -->
-    <style name="Theme.RideCrew" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/window_bg</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        <item name="android:enforceNavigationBarContrast">false</item>
-        <item name="android:enforceStatusBarContrast">false</item>
-    </style>
+    <style name="Theme.RideCrew" parent="Theme.RideCrew.Base" />
 </resources>

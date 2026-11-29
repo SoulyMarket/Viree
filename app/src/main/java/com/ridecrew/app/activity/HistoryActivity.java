@@ -1,0 +1,124 @@
+/*
+ * Projet       : RideCrew
+ * Fichier      : HistoryActivity.java
+ * Description  : Historique des sorties : totaux, liste, trace sur la carte de la sortie choisie, et notation de la derniere route.
+ * Responsable(s) :
+ *   - Nom Prénom
+ */
+package com.ridecrew.app.activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.RadioGroup;
+import android.widget.RatingBar;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+
+import com.ridecrew.app.R;
+import com.ridecrew.app.adapter.HistoryAdapter;
+import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.model.HistoryEntry;
+import com.ridecrew.app.util.BottomNav;
+import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Ui;
+import com.ridecrew.app.view.NonScrollListView;
+import com.ridecrew.app.view.RideMapView;
+
+import java.util.Collections;
+import java.util.Locale;
+
+/**
+ * Totaux calcules a partir des sorties passees. Toucher une sortie affiche sa trace sur la carte. Apres la fin d'une
+ * sortie (extra "rate_last") l'ecran descend directement sur la notation : surface Good/Bad, circulation Quiet/Busy
+ * et etoiles de 1 a 5, enregistrees pour plus tard.
+ */
+public class HistoryActivity extends BaseActivity {
+    private HistoryAdapter adapter;
+
+    @Override
+    protected int layoutRes() {
+        return R.layout.activity_history;
+    }
+
+    @Override
+    protected int bottomTab() {
+        return BottomNav.PROFILE;
+    }
+
+    @Override
+    protected void onReady(@Nullable Bundle savedInstanceState) {
+        FakeData.init();
+        setTitle(R.string.history_title);
+        adapter = new HistoryAdapter(this, FakeData.history);
+        NonScrollListView list = findViewById(R.id.historyList);
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((p, v, position, id) -> showDetail(position));
+
+        bindTotals();
+        findViewById(R.id.historyEmpty).setVisibility(FakeData.history.isEmpty() ? View.VISIBLE : View.GONE);
+
+        final RadioGroup surface = findViewById(R.id.radioSurface);
+        final RadioGroup traffic = findViewById(R.id.radioTraffic);
+        final RatingBar stars = findViewById(R.id.ratingStars);
+        if (!FakeData.history.isEmpty()) {
+            HistoryEntry last = FakeData.history.get(0);
+            surface.check("Bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);
+            traffic.check("Busy".equals(last.traffic) ? R.id.trafficBusy : R.id.trafficQuiet);
+            stars.setRating(last.stars);
+        }
+        findViewById(R.id.btnSaveRating).setOnClickListener(v -> {
+            if (FakeData.history.isEmpty()) {
+                Ui.toast(this, R.string.history_nothing_to_rate);
+                return;
+            }
+            HistoryEntry last = FakeData.history.get(0);
+            last.surface = surface.getCheckedRadioButtonId() == R.id.surfaceBad ? "Bad" : "Good";
+            last.traffic = traffic.getCheckedRadioButtonId() == R.id.trafficBusy ? "Busy" : "Quiet";
+            last.stars = Math.max(1, (int) stars.getRating());
+            stars.setRating(last.stars);
+            Ui.toast(this, R.string.history_rating_saved);
+        });
+        findViewById(R.id.btnBackToRides).setOnClickListener(v -> {
+            Intent home = new Intent(this, HomeActivity.class);
+            home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(home);
+            finish();
+        });
+
+        if (getIntent().getBooleanExtra("rate_last", false)) {
+            final ScrollView scroll = findViewById(R.id.historyScroll);
+            final View rate = findViewById(R.id.rateTitle);
+            scroll.post(() -> scroll.smoothScrollTo(0, rate.getTop()));
+            Ui.toast(this, R.string.history_rate_prompt);
+        }
+    }
+
+    private void bindTotals() {
+        double km = 0;
+        double longest = 0;
+        int minutes = 0;
+        for (HistoryEntry h : FakeData.history) {
+            km += h.distanceKm;
+            minutes += h.durationMin;
+            longest = Math.max(longest, h.distanceKm);
+        }
+        ((TextView) findViewById(R.id.totalRides)).setText(String.valueOf(FakeData.history.size()));
+        ((TextView) findViewById(R.id.totalKm)).setText(String.format(Locale.US, "%.0f", km));
+        ((TextView) findViewById(R.id.totalHours)).setText(String.format(Locale.US, "%.1f", minutes / 60.0));
+        ((TextView) findViewById(R.id.totalLongest)).setText(String.format(Locale.US, "%.0f", longest));
+    }
+
+    private void showDetail(int position) {
+        HistoryEntry h = FakeData.history.get(position);
+        adapter.setSelected(position);
+        findViewById(R.id.historyDetail).setVisibility(View.VISIBLE);
+        ((TextView) findViewById(R.id.detailTitle)).setText(h.title);
+        String rating = h.stars > 0 ? getString(R.string.history_rating_line, h.stars, h.surface, h.traffic) : getString(R.string.history_not_rated);
+        ((TextView) findViewById(R.id.detailStats)).setText(getString(R.string.history_detail, Fmt.day(h.dateMillis), h.topSpeedKmh, rating));
+        RideMapView map = findViewById(R.id.trackMap);
+        map.setRoutes(Collections.singletonList(new RideMapView.Route(h.track, true)));
+    }
+}

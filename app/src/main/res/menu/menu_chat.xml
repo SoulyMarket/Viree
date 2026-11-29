@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : menu_chat.xml
+  Description  : Menu d'options du chat : ouvrir le detail de la sortie, partager le point de rendez-vous.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_ride_details"
+        android:title="@string/chat_menu_details" />
+    <item
+        android:id="@+id/action_share_meeting"
+        android:title="@string/chat_menu_share" />
+</menu>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : popup_friend.xml
+  Description  : Menu contextuel (PopupMenu) d'un ami : planifier une sortie, bloquer, signaler.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_plan_with"
+        android:title="@string/friends_plan_with" />
+    <item
+        android:id="@+id/action_block"
+        android:title="@string/friends_block" />
+    <item
+        android:id="@+id/action_report"
+        android:title="@string/friends_report" />
+</menu>

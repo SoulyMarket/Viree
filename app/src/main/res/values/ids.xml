@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : ids.xml
+  Description  : Identifiants utilises par code (action d'accessibilite de la vue SlideToConfirmView).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <item name="slide_confirm_action" type="id" />
+</resources>

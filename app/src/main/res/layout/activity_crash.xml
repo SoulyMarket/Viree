@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_crash.xml
+  Description  : Interface d'alerte de crash : titre, cause, compte a rebours 88sp, glisser "I'm okay", bouton "Send help now".
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="40dp"
+    android:paddingRight="24dp"
+    android:paddingBottom="28dp">
+
+    <TextView
+        android:id="@+id/crashTitle"
+        style="@style/Text.Title28"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/crash_title"
+        android:textSize="34sp" />
+
+    <TextView
+        android:id="@+id/crashReason"
+        style="@style/Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textColor="@color/accent_pressed" />
+
+    <FrameLayout
+        android:id="@+id/countdownBox"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_countdown_ring">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/crashSeconds"
+                style="@style/Text.Countdown88"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/crash_seconds" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/crashMessage"
+        style="@style/Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.15"
+        android:text="@string/crash_message_waiting"
+        android:textSize="16sp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.ridecrew.app.view.SlideToConfirmView
+        android:id="@+id/slideOkay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:slideText="@string/crash_slide_okay" />
+
+    <Button
+        android:id="@+id/btnSendHelp"
+        style="@style/Widget.RC.Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:minHeight="56dp"
+        android:text="@string/crash_send_now"
+        android:textColor="@color/on_primary" />
+
+    <Button
+        android:id="@+id/btnBackToRide"
+        style="@style/Widget.RC.Button.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/crash_back"
+        android:visibility="gone" />
+</LinearLayout>

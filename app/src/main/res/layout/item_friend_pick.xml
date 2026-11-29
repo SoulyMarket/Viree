@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : item_friend_pick.xml
+  Description  : Ligne cochable de la selection multiple d'amis a inviter (CheckedTextView).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Text.BodyMedium"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:checkMark="?android:attr/listChoiceIndicatorMultiple"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/touch_min"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp" />

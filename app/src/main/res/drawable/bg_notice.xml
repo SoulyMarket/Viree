@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : bg_notice.xml
+  Description  : Bandeau d'information ou d'alerte discrete : fond #1A0C10, bordure #541C28, rayon 12dp.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/chip_bg" />
+    <stroke android:width="1dp" android:color="@color/chip_border" />
+    <corners android:radius="@dimen/radius_input" />
+</shape>

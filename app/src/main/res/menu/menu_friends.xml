@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : menu_friends.xml
+  Description  : Menu d'options de l'ecran Amis : planifier une sortie, vider la recherche.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_plan_ride"
+        android:title="@string/friends_plan_ride" />
+    <item
+        android:id="@+id/action_clear_search"
+        android:title="@string/friends_clear_search" />
+</menu>

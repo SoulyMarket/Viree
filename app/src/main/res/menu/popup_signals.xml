@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : popup_signals.xml
+  Description  : Menu contextuel des signaux rapides pendant la sortie : Need fuel, Wait for me, Running late, Breakdown.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/signal_fuel"
+        android:title="@string/signal_fuel" />
+    <item
+        android:id="@+id/signal_wait"
+        android:title="@string/signal_wait" />
+    <item
+        android:id="@+id/signal_late"
+        android:title="@string/signal_late" />
+    <item
+        android:id="@+id/signal_breakdown"
+        android:title="@string/signal_breakdown" />
+</menu>

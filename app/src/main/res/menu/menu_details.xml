@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : menu_details.xml
+  Description  : Menu d'options du detail d'une sortie : reprogrammer, ouvrir le chat, simuler un depart proche (demo).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_reschedule"
+        android:title="@string/details_reschedule" />
+    <item
+        android:id="@+id/action_open_chat"
+        android:title="@string/details_chat" />
+    <item
+        android:id="@+id/action_demo_soon"
+        android:title="@string/details_demo_soon" />
+</menu>

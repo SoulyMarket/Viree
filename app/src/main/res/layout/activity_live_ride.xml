@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_live_ride.xml
+  Description  : Interface de la sortie en cours : bandeau de navigation, carte (FrameLayout), vitesse, km restants, alertes, SOS.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_card"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/screen_padding"
+        android:paddingTop="14dp"
+        android:paddingRight="@dimen/screen_padding"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/bannerLabel"
+            style="@style/Text.Label" />
+
+        <TextView
+            android:id="@+id/bannerInstruction"
+            style="@style/Text.Title26"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="300dp">
+
+                <com.ridecrew.app.view.RideMapView
+                    android:id="@+id/liveMap"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <Button
+                    android:id="@+id/btnRecentre"
+                    style="@style/Widget.RC.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|top"
+                    android:layout_margin="12dp"
+                    android:text="@string/live_recentre" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/screen_padding">
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+
+                    <TableRow>
+
+                        <TextView
+                            android:id="@+id/statSpeed"
+                            style="@style/Text.Stat30" />
+
+                        <TextView
+                            android:id="@+id/statKmLeft"
+                            style="@style/Text.Stat30" />
+
+                        <TextView
+                            android:id="@+id/statEta"
+                            style="@style/Text.Stat30" />
+                    </TableRow>
+
+                    <TableRow>
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:gravity="center"
+                            android:text="@string/live_speed_unit" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:gravity="center"
+                            android:text="@string/live_km_left" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:gravity="center"
+                            android:text="@string/live_arrival" />
+                    </TableRow>
+                </TableLayout>
+
+                <TextView
+                    android:id="@+id/alertCrash"
+                    style="@style/Text.BodySemi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_alert_red"
+                    android:padding="16dp"
+                    android:text="@string/live_alert_crash"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnShowOnMap"
+                    style="@style/Widget.RC.Button.Outline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/live_show_on_map"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/alertBehind"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_notice"
+                    android:padding="12dp"
+                    android:text="@string/live_alert_behind"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/alertSilent"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_notice"
+                    android:padding="12dp"
+                    android:text="@string/live_alert_silent"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnLiveChat"
+                        style="@style/Widget.RC.Button.Outline"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/details_chat" />
+
+                    <Button
+                        android:id="@+id/btnSignals"
+                        style="@style/Widget.RC.Button.Outline"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginRight="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/live_signals" />
+
+                    <Button
+                        android:id="@+id/btnEnd"
+                        style="@style/Widget.RC.Button.Outline"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSos"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/live_sos" />
+
+                <TextView
+                    android:id="@+id/sosHint"
+                    style="@style/Text.Caption12"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="@string/live_sos_hint" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

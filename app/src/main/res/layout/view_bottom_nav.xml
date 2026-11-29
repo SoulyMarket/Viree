@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : view_bottom_nav.xml
+  Description  : Barre de navigation du bas : quatre onglets (Rides, Chats, Map, Profile) avec icones Material Symbols.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_bar"
+    android:orientation="horizontal"
+    android:paddingLeft="8dp"
+    android:paddingTop="6dp"
+    android:paddingRight="8dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/navRides"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:contentDescription="@string/nav_rides"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/navRidesIcon"
+            style="@style/Text.Symbol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/icon_rides" />
+
+        <TextView
+            android:id="@+id/navRidesLabel"
+            style="@style/Text.Caption12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_rides" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/navChats"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:contentDescription="@string/nav_chats"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/navChatsIcon"
+            style="@style/Text.Symbol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/icon_chats" />
+
+        <TextView
+            android:id="@+id/navChatsLabel"
+            style="@style/Text.Caption12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_chats" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/navMap"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:contentDescription="@string/nav_map"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/navMapIcon"
+            style="@style/Text.Symbol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/icon_map" />
+
+        <TextView
+            android:id="@+id/navMapLabel"
+            style="@style/Text.Caption12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_map" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/navProfile"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:contentDescription="@string/nav_profile"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/navProfileIcon"
+            style="@style/Text.Symbol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/icon_profile" />
+
+        <TextView
+            android:id="@+id/navProfileLabel"
+            style="@style/Text.Caption12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_profile" />
+    </LinearLayout>
+</LinearLayout>

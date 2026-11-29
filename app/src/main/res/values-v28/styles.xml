@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : styles.xml
+  Description  : Android 9 et plus : les titres de section utilisent la police variable Space Grotesk au poids exact 600.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <style name="Text.Section17" parent="Text.Heading">
+        <item name="android:textSize">@dimen/text_section</item>
+        <item name="android:fontFamily">@font/space_grotesk_variable</item>
+        <item name="android:fontVariationSettings">&quot;wght&quot; 600</item>
+    </style>
+</resources>

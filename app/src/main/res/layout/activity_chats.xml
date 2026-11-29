@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_chats.xml
+  Description  : Interface de l'onglet Chats : liste des conversations de groupe (une par sortie).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <TextView
+        android:id="@+id/chatsEmpty"
+        style="@style/Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="@string/chats_empty"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/chatsList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@color/transparent"
+        android:dividerHeight="10dp"
+        android:paddingLeft="@dimen/screen_padding"
+        android:paddingTop="4dp"
+        android:paddingRight="@dimen/screen_padding"
+        android:paddingBottom="16dp" />
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>

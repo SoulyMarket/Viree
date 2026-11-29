@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : popup_member.xml
+  Description  : Menu contextuel (PopupMenu) d'un membre : le nommer serre-file (dernier motard) ou lui retirer ce role.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_make_sweeper"
+        android:title="@string/details_make_sweeper" />
+    <item
+        android:id="@+id/action_remove_sweeper"
+        android:title="@string/details_remove_sweeper" />
+</menu>

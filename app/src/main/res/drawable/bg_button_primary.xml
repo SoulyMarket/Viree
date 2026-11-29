@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : bg_button_primary.xml
+  Description  : Bouton principal : bordeaux #641220, rayon 16dp, plus sombre (#521019) quand il est presse.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary_pressed" />
+            <corners android:radius="@dimen/radius_button" />
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/selected_bg" />
+            <corners android:radius="@dimen/radius_button" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary" />
+            <corners android:radius="@dimen/radius_button" />
+        </shape>
+    </item>
+</selector>

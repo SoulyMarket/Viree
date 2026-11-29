@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : attrs.xml
+  Description  : Attributs personnalises pour la vue SlideToConfirmView.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <declare-styleable name="SlideToConfirmView">
+        <attr name="slideText" format="string|reference" />
+    </declare-styleable>
+</resources>

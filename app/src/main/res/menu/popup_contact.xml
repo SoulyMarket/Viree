@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : popup_contact.xml
+  Description  : Menu contextuel (PopupMenu) d'un contact d'urgence : definir comme principal, supprimer.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_make_primary"
+        android:title="@string/contacts_make_primary" />
+    <item
+        android:id="@+id/action_remove_contact"
+        android:title="@string/action_remove" />
+</menu>

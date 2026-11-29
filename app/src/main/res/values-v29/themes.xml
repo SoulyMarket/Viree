@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : themes.xml
+  Description  : Theme pour Android 10 et plus : desactive le voile de contraste des barres systeme (elles restent transparentes).
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <style name="Theme.RideCrew" parent="Theme.RideCrew.Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>

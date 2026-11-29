@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : dimens.xml
+  Description  : Dimensions du design system : rayons, hauteurs minimales (48dp), tailles de texte.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<resources>
+    <dimen name="radius_card">18dp</dimen>
+    <dimen name="radius_card_small">14dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+    <dimen name="radius_button">16dp</dimen>
+
+    <dimen name="touch_min">48dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="gap">10dp</dimen>
+
+    <dimen name="text_title">26sp</dimen>
+    <dimen name="text_title_large">28sp</dimen>
+    <dimen name="text_section">17sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_caption">13sp</dimen>
+    <dimen name="text_caption_small">12sp</dimen>
+    <dimen name="text_clock">84sp</dimen>
+    <dimen name="text_countdown">88sp</dimen>
+
+    <dimen name="route_width">7dp</dimen>
+    <dimen name="slide_thumb">56dp</dimen>
+    <dimen name="slide_ring">6dp</dimen>
+</resources>

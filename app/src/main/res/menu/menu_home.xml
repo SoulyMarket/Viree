@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : menu_home.xml
+  Description  : Menu d'options de l'ecran d'accueil : planifier une sortie, actualiser, ouvrir les reglages.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_plan"
+        android:title="@string/home_menu_plan" />
+    <item
+        android:id="@+id/action_refresh"
+        android:title="@string/home_menu_refresh" />
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/settings_title" />
+</menu>

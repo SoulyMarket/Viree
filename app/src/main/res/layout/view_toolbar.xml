@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : view_toolbar.xml
+  Description  : Toolbar commune : titre de l'ecran (Space Grotesk 26sp), fleche retour et menu d'options.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@color/transparent"
+    android:contentInsetStartWithNavigation="0dp"
+    app:contentInsetStart="@dimen/screen_padding"
+    app:titleTextAppearance="@style/ToolbarTitle"
+    app:titleTextColor="@color/text_primary" />

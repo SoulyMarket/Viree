@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Status-bar icon: a simple motorbike silhouette. White, flat, no emoji. -->
+<!--
+  Projet       : RideCrew
+  Fichier      : ic_stat_ride.xml
+  Description  : Icone de la barre d etat pour les notifications : silhouette de moto blanche.
+  Responsable(s) :
+    - Nom Prénom
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

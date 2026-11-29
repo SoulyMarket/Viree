@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_pre_ride_check.xml
+  Description  : Interface de verification avant depart : meteo (TableLayout), batterie, carburant, equipement (CheckBox), detection de crash.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingLeft="@dimen/screen_padding"
+        android:paddingRight="@dimen/screen_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                style="@style/Widget.RC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.BodySemi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pre_weather" />
+
+                <TextView
+                    android:id="@+id/weatherSub"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:stretchColumns="1">
+
+                    <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:text="@string/pre_temperature" />
+
+                        <TextView
+                            android:id="@+id/weatherTemp"
+                            style="@style/Text.BodySemi"
+                            android:gravity="end" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:text="@string/pre_rain" />
+
+                        <TextView
+                            android:id="@+id/weatherRain"
+                            style="@style/Text.BodySemi"
+                            android:gravity="end" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:text="@string/pre_wind" />
+
+                        <TextView
+                            android:id="@+id/weatherWind"
+                            style="@style/Text.BodySemi"
+                            android:gravity="end" />
+                    </TableRow>
+                </TableLayout>
+
+                <TextView
+                    android:id="@+id/weatherWarning"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_notice"
+                    android:padding="10dp"
+                    android:textColor="@color/accent"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.RC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    style="@style/Text.BodySemi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pre_battery" />
+
+                <TextView
+                    android:id="@+id/batteryText"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.RC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    style="@style/Text.BodySemi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pre_fuel" />
+
+                <TextView
+                    android:id="@+id/fuelText"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Section17"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/pre_gear" />
+
+            <CheckBox
+                android:id="@+id/checkHelmet"
+                style="@style/Text.BodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:minHeight="@dimen/touch_min"
+                android:paddingLeft="12dp"
+                android:text="@string/pre_helmet" />
+
+            <CheckBox
+                android:id="@+id/checkJacket"
+                style="@style/Text.BodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:minHeight="@dimen/touch_min"
+                android:paddingLeft="12dp"
+                android:text="@string/pre_jacket" />
+
+            <CheckBox
+                android:id="@+id/checkBike"
+                style="@style/Text.BodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:minHeight="@dimen/touch_min"
+                android:paddingLeft="12dp"
+                android:text="@string/pre_bike" />
+
+            <LinearLayout
+                style="@style/Widget.RC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.BodySemi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pre_crash" />
+
+                    <TextView
+                        android:id="@+id/crashStatus"
+                        style="@style/Text.Caption12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+
+                <ToggleButton
+                    android:id="@+id/toggleCrash"
+                    style="@style/Widget.RC.Toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/pre_crash"
+                    android:textOff="@string/off"
+                    android:textOn="@string/on" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnStartJoin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_padding"
+        android:text="@string/pre_start" />
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>

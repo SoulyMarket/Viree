@@ -1,5 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : colors.xml
+  Description  : Jetons de couleur du design system RideCrew (dark crimson). Toutes les couleurs de l'application viennent d'ici.
+  Responsable(s) :
+    - Nom Prénom
+-->
 <resources>
-    <!-- Window background shown before Compose draws: matches the end of the screen gradient. -->
-    <color name="window_bg">#FF050405</color>
+    <!-- Degrades d'ecran -->
+    <color name="bg_start">#2B0B13</color>
+    <color name="bg_mid">#12080A</color>
+    <color name="bg_end">#050405</color>
+    <color name="alarm_top">#27080F</color>
+    <color name="alarm_mid">#11080A</color>
+    <color name="crash_top">#450B16</color>
+    <color name="crash_mid">#1E060B</color>
+
+    <!-- Surfaces -->
+    <color name="surface_card">#150D10</color>
+    <color name="surface_raised">#1F1115</color>
+    <color name="bubble_other">#251418</color>
+    <color name="bottom_bar">#080506</color>
+    <color name="map_bg">#10090B</color>
+
+    <!-- Bordures -->
+    <color name="border_card">#2E1B20</color>
+    <color name="border_input">#40272E</color>
+    <color name="border_outline">#51353D</color>
+    <color name="divider">#2A171C</color>
+
+    <!-- Primaire (bordeaux) -->
+    <color name="primary">#641220</color>
+    <color name="primary_pressed">#521019</color>
+    <color name="bubble_own">#641220</color>
+
+    <!-- Accent (rose poudre) -->
+    <color name="accent">#D4939E</color>
+    <color name="accent_pressed">#E4B4BC</color>
+
+    <!-- Puces et signaux rapides -->
+    <color name="chip_bg">#1A0C10</color>
+    <color name="chip_border">#541C28</color>
+
+    <!-- Option selectionnee -->
+    <color name="selected_bg">#33101A</color>
+    <color name="selected_border">#9C4656</color>
+
+    <color name="toggle_on">#571320</color>
+
+    <!-- Carte -->
+    <color name="route_line">#963849</color>
+    <color name="route_alt">#6B6B73</color>
+
+    <!-- Texte -->
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_secondary">#A8A8B0</color>
+    <color name="text_placeholder">#9A9AA3</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="transparent">#00000000</color>
 </resources>

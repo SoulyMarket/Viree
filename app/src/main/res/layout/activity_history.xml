@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_history.xml
+  Description  : Interface de l'historique : totaux (TableLayout), sorties passees, trace sur la carte et notation de la derniere route.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:id="@+id/historyScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingLeft="@dimen/screen_padding"
+        android:paddingRight="@dimen/screen_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:shrinkColumns="*"
+                android:stretchColumns="*">
+
+                <TableRow>
+
+                    <LinearLayout
+                        style="@style/Widget.RC.Card"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/totalRides"
+                            style="@style/Text.Heading22" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/history_rides" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Widget.RC.Card"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/totalKm"
+                            style="@style/Text.Heading22" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/history_total_km" />
+                    </LinearLayout>
+                </TableRow>
+
+                <TableRow>
+
+                    <LinearLayout
+                        style="@style/Widget.RC.Card"
+                        android:layout_marginRight="5dp">
+
+                        <TextView
+                            android:id="@+id/totalHours"
+                            style="@style/Text.Heading22" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/history_hours" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Widget.RC.Card"
+                        android:layout_marginLeft="5dp">
+
+                        <TextView
+                            android:id="@+id/totalLongest"
+                            style="@style/Text.Heading22" />
+
+                        <TextView
+                            style="@style/Text.Caption12"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/history_longest" />
+                    </LinearLayout>
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/Text.Section17"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/history_past" />
+
+            <TextView
+                android:id="@+id/historyEmpty"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:text="@string/history_empty"
+                android:visibility="gone" />
+
+            <com.ridecrew.app.view.NonScrollListView
+                android:id="@+id/historyList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@color/transparent"
+                android:dividerHeight="10dp"
+                android:scrollbars="none" />
+
+            <LinearLayout
+                android:id="@+id/historyDetail"
+                style="@style/Widget.RC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/detailTitle"
+                    style="@style/Text.BodySemi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/detailStats"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+
+                <com.ridecrew.app.view.RideMapView
+                    android:id="@+id/trackMap"
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/rateTitle"
+                style="@style/Text.Section17"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/history_rate" />
+
+            <TextView
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/history_rate_hint" />
+
+            <TextView
+                style="@style/Text.BodySemi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/history_surface" />
+
+            <RadioGroup
+                android:id="@+id/radioSurface"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/surfaceGood"
+                    style="@style/Widget.RC.Radio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="@string/history_good" />
+
+                <RadioButton
+                    android:id="@+id/surfaceBad"
+                    style="@style/Widget.RC.Radio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/history_bad" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/Text.BodySemi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/history_traffic" />
+
+            <RadioGroup
+                android:id="@+id/radioTraffic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/trafficQuiet"
+                    style="@style/Widget.RC.Radio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="@string/history_quiet" />
+
+                <RadioButton
+                    android:id="@+id/trafficBusy"
+                    style="@style/Widget.RC.Radio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/history_busy" />
+            </RadioGroup>
+
+            <RatingBar
+                android:id="@+id/ratingStars"
+                style="?android:attr/ratingBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:numStars="5"
+                android:progressTint="@color/accent"
+                android:secondaryProgressTint="@color/chip_border"
+                android:stepSize="1" />
+
+            <Button
+                android:id="@+id/btnSaveRating"
+                style="@style/Widget.RC.Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/history_save_rating" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnBackToRides"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_padding"
+        android:text="@string/history_back" />
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : bg_tile.xml
+  Description  : Forme d'une tuile non selectionnee (mode de route) : fond carte, bordure 2dp.
+  Responsable(s) :
+    - Nom Prénom
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface_card" />
+    <stroke android:width="2dp" android:color="@color/border_card" />
+    <corners android:radius="@dimen/radius_card_small" />
+</shape>

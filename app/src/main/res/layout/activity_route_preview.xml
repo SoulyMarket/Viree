@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : RideCrew
+  Fichier      : activity_route_preview.xml
+  Description  : Interface d'apercu des routes : carte avec trois routes, cartes explicatives, alerte carburant, bouton "Use this route".
+  Responsable(s) :
+    - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <com.ridecrew.app.view.RideMapView
+        android:id="@+id/routesMap"
+        android:layout_width="match_parent"
+        android:layout_height="220dp" />
+
+    <TextView
+        android:id="@+id/smartNote"
+        style="@style/Text.Caption12"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/screen_padding"
+        android:paddingTop="8dp"
+        android:paddingRight="@dimen/screen_padding" />
+
+    <TextView
+        android:id="@+id/fuelWarning"
+        style="@style/Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/screen_padding"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="@dimen/screen_padding"
+        android:background="@drawable/bg_alert_red"
+        android:padding="12dp"
+        android:textColor="@color/text_primary"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/routesList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@color/transparent"
+        android:dividerHeight="10dp"
+        android:padding="@dimen/screen_padding" />
+
+    <Button
+        android:id="@+id/btnUseRoute"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/screen_padding"
+        android:layout_marginRight="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:text="@string/routes_use" />
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>
