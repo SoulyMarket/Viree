@@ -28,7 +28,7 @@
 
     <TextView
         android:id="@+id/crashTitle"
-        style="@style/Text.Title28"
+        style="@style/Text.Display34"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"

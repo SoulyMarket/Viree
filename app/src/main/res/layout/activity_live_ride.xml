@@ -15,7 +15,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_card"
+        android:layout_marginLeft="@dimen/screen_padding"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="@dimen/screen_padding"
+        android:background="@drawable/bg_glass"
         android:orientation="vertical"
         android:paddingLeft="@dimen/screen_padding"
         android:paddingTop="14dp"
@@ -26,11 +29,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/bannerLabel"
-            style="@style/Text.Label" />
+            style="@style/Text.Eyebrow" />
 
         <TextView
             android:id="@+id/bannerInstruction"
-            style="@style/Text.Title26"
+            style="@style/Text.Display34"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -49,7 +52,12 @@
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="300dp">
+                android:layout_height="300dp"
+                android:layout_marginLeft="@dimen/screen_padding"
+                android:layout_marginTop="12dp"
+                android:layout_marginRight="@dimen/screen_padding"
+                android:background="@drawable/bg_tile"
+                android:clipToOutline="true">
 
                 <com.ridecrew.app.view.RideMapView
                     android:id="@+id/liveMap"
@@ -75,6 +83,8 @@
                 <TableLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp"
                     android:stretchColumns="*">
 
                     <TableRow>

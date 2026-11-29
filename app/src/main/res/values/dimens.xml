@@ -30,7 +30,7 @@
     <dimen name="text_clock">84sp</dimen>
     <dimen name="text_countdown">88sp</dimen>
 
-    <dimen name="route_width">7dp</dimen>
+    <dimen name="route_width">5dp</dimen>
     <dimen name="slide_thumb">56dp</dimen>
     <dimen name="slide_ring">6dp</dimen>
 </resources>

@@ -29,7 +29,7 @@
 
     <TextView
         android:id="@+id/alarmLabel"
-        style="@style/Text.Label"
+        style="@style/Text.Eyebrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/alarm_label"
@@ -52,7 +52,7 @@
 
     <TextView
         android:id="@+id/alarmTitle"
-        style="@style/Text.Heading22"
+        style="@style/Text.Display34"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"

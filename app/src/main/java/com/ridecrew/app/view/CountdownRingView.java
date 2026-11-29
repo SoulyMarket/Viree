@@ -36,7 +36,7 @@ public class CountdownRingView extends View {
 
     public CountdownRingView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        stroke = 10f * getResources().getDisplayMetrics().density;
+        stroke = 6f * getResources().getDisplayMetrics().density;
         int white = ContextCompat.getColor(context, R.color.on_primary);
         track.setStyle(Paint.Style.STROKE);
         track.setStrokeWidth(stroke);
