@@ -20,7 +20,7 @@
 
     <TextView
         android:id="@+id/friendAvatar"
-        style="@style/Text.Section17"
+        style="@style/Text.BodySemi"
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:background="@drawable/bg_circle_accent"

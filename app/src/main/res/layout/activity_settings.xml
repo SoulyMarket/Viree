@@ -29,7 +29,7 @@
 
             <TextView
                 android:id="@+id/titlePrivacy"
-                style="@style/Text.Section17"
+                style="@style/Text.Eyebrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -67,7 +67,7 @@
 
             <TextView
                 android:id="@+id/titleOffline"
-                style="@style/Text.Section17"
+                style="@style/Text.Eyebrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -103,7 +103,7 @@
 
             <TextView
                 android:id="@+id/titleSafety"
-                style="@style/Text.Section17"
+                style="@style/Text.Eyebrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -152,7 +152,7 @@
 
                 <TextView
                     android:id="@+id/titleDebug"
-                    style="@style/Text.Section17"
+                    style="@style/Text.Eyebrow"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"

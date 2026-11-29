@@ -53,6 +53,7 @@ public class ProfileActivity extends BaseActivity {
     protected void onReady(@Nullable Bundle savedInstanceState) {
         onboarding = onboardingFlag();
         setTitle(R.string.profile_title);
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);   // grand titre dans la page
 
         final EditText name = findViewById(R.id.inputProfileName);
         final EditText city = findViewById(R.id.inputCity);

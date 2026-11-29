@@ -48,6 +48,7 @@ public class ChatsActivity extends BaseActivity {
     protected void onReady(@Nullable Bundle savedInstanceState) {
         FakeData.init();
         setTitle(R.string.chats_title);
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);   // grand titre dans la page
         adapter = new RideAdapter(this, chats, RideAdapter.CHAT, null);
         com.ridecrew.app.util.Ui.topIcon((android.widget.TextView) findViewById(R.id.chatsEmpty), R.drawable.ic_rc_chat, 56, R.color.text_secondary);
         ListView list = findViewById(R.id.chatsList);

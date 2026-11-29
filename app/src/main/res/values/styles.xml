@@ -83,17 +83,8 @@
     <style name="Text.Heading" parent="Text.Body">
         <item name="android:fontFamily">@font/arimo_bold</item>
     </style>
-    <style name="Text.Title28" parent="Text.Heading">
-        <item name="android:textSize">@dimen/text_title_large</item>
-    </style>
-    <style name="Text.Title26" parent="Text.Heading">
-        <item name="android:textSize">@dimen/text_title</item>
-    </style>
     <style name="Text.Heading22" parent="Text.Heading">
         <item name="android:textSize">22sp</item>
-    </style>
-    <style name="Text.Section17" parent="Text.Heading">
-        <item name="android:textSize">@dimen/text_section</item>
     </style>
     <style name="Text.Stat30" parent="Text.Heading">
         <item name="android:textSize">30sp</item>
