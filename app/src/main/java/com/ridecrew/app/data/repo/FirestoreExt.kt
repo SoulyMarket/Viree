@@ -36,7 +36,10 @@ fun DocumentSnapshot.toUser(): UserProfile? = toObject(UserProfile::class.java)?
 fun DocumentSnapshot.toPublicProfile(): PublicProfile? = toObject(PublicProfile::class.java)?.copy(id = id)
 fun DocumentSnapshot.toFriendRequest(): FriendRequest? = toObject(FriendRequest::class.java)?.copy(id = id)
 fun DocumentSnapshot.toRide(): Ride? = toObject(Ride::class.java)?.copy(id = id)
-fun DocumentSnapshot.toMessage(): ChatMessage? = toObject(ChatMessage::class.java)?.copy(id = id)
-fun DocumentSnapshot.toLocationDoc(): LocationDoc? = toObject(LocationDoc::class.java)?.copy(uid = id)
-fun DocumentSnapshot.toAlert(): RideAlert? = toObject(RideAlert::class.java)?.copy(id = id)
+fun DocumentSnapshot.toMessage(): ChatMessage? =
+    toObject(ChatMessage::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)?.copy(id = id)
+fun DocumentSnapshot.toLocationDoc(): LocationDoc? =
+    toObject(LocationDoc::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)?.copy(uid = id)
+fun DocumentSnapshot.toAlert(): RideAlert? =
+    toObject(RideAlert::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)?.copy(id = id)
 fun DocumentSnapshot.toHistory(): HistoryEntry? = toObject(HistoryEntry::class.java)?.copy(id = id)

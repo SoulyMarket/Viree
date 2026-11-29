@@ -172,7 +172,7 @@ data class Ride(
 ) {
     fun statusOf(uid: String): String? = members[uid]?.status
     fun isLeader(uid: String) = leaderId == uid
-    val startMillis: Long get() = startAt.toDate().time
+    @get:Exclude val startMillis: Long get() = startAt.toDate().time
 }
 
 object MessageType {

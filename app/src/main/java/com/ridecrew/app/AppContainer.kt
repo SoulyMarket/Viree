@@ -10,7 +10,9 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ridecrew.app.data.repo.AuthRepository
+import com.ridecrew.app.data.repo.ChatRepository
 import com.ridecrew.app.data.repo.FriendsRepository
+import com.ridecrew.app.data.repo.RideRepository
 import com.ridecrew.app.data.repo.UserRepository
 import com.ridecrew.app.data.settings.SettingsRepository
 import com.ridecrew.app.util.SmsSender
@@ -38,6 +40,8 @@ class AppContainer(val app: Application) {
     val auth: AuthRepository by lazy { AuthRepository(firebaseAuth, firestore) }
     val users: UserRepository by lazy { UserRepository(auth, firestore) }
     val friends: FriendsRepository by lazy { FriendsRepository(auth, users, firestore) }
+    val chat: ChatRepository by lazy { ChatRepository(auth, users, firestore) }
+    val rides: RideRepository by lazy { RideRepository(auth, chat, firestore) }
 
     val session: SessionManager by lazy { SessionManager(this, appScope) }
 
