@@ -1,4 +1,4 @@
-# RiderCrew 🏍️
+# Viree 🏍️
 
 Application Android pour organiser des sorties à moto en groupe, rester en contact pendant le trajet et alerter ses proches en cas de chute.
 
@@ -53,6 +53,6 @@ La connexion, le GPS, la carte, les itinéraires, la météo, le chat, la détec
 ## Équipe
 
 - Ismail Ibourane
-- Soulimane Toufiq
 - Mohamed Reda Meskine
+- Soulimane Toufiq
 - Mhmed Bentoumia
